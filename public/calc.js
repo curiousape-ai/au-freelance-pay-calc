@@ -2,7 +2,7 @@
   const CFG=global.AU_CALC_CONFIG, yc=(fy)=>CFG.years[fy||CFG.default_fy];
   function incomeTax(x,fy){x=Math.max(0,Number(x)||0);let prev=0;for(const b of yc(fy).brackets){if(b.up_to===null||x<=b.up_to)return b.base+(x-prev)*b.rate;prev=b.up_to}return 0}
   function medicareLevy(x,fy){x=Math.max(0,Number(x)||0);const y=yc(fy);if(x<=y.medicare_lower)return 0;if(x<y.medicare_upper)return Math.min((x-y.medicare_lower)*.1,x*y.medicare_levy);return x*y.medicare_levy}
-  function helpRepayment(x,fy){x=Math.max(0,Number(x)||0);const h=yc(fy).help;if(x<=h.threshold)return 0;let m=(x-h.threshold)*h.lower_rate;if(x>h.upper_threshold)m+=(x-h.upper_threshold)*h.upper_rate;return Math.min(m,x*h.cap_rate)}
+  function helpRepayment(x,fy){x=Math.max(0,Number(x)||0);const h=yc(fy).help;if(x<=h.threshold)return 0;let m;if(x<=h.upper_threshold)m=(x-h.threshold)*h.lower_rate;else m=(h.upper_threshold-h.threshold)*h.lower_rate+(x-h.upper_threshold)*h.upper_rate;return Math.min(m,x*h.cap_rate)}
   function split(x,inc){if(inc){const ex=x/(1+CFG.gst_rate);return{ex,inc:x,gst:x-ex}}return{ex:x,inc:x*(1+CFG.gst_rate),gst:x*CFG.gst_rate}}
   function calculate({mode,amount,days,gstInclusive,deductions,fy,hasHelp,hoursPerDay}){
     fy=fy||CFG.default_fy;days=Number(days)||CFG.default_days;hoursPerDay=Number(hoursPerDay)||CFG.default_hours_per_day;amount=Math.max(0,Number(amount)||0);deductions=Math.max(0,Number(deductions)||0);

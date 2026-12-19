@@ -25,9 +25,13 @@ def medicare_levy(taxable, fy=None):
 def help_repayment(income, fy=None):
     income, hc = max(0.0, float(income)), year_config(fy)["help"]
     if income <= hc["threshold"]: return 0.0
-    marginal = (income-hc["threshold"]) * hc["lower_rate"]
-    if income > hc["upper_threshold"]: marginal += (income-hc["upper_threshold"]) * hc["upper_rate"]
-    return min(marginal, income*hc["cap_rate"])
+    if income <= hc["upper_threshold"]:
+        marginal = (income - hc["threshold"]) * hc["lower_rate"]
+    else:
+        # ATO: lower-band amount at the upper threshold, then the upper marginal rate.
+        lower_band = (hc["upper_threshold"] - hc["threshold"]) * hc["lower_rate"]
+        marginal = lower_band + (income - hc["upper_threshold"]) * hc["upper_rate"]
+    return min(marginal, income * hc["cap_rate"])
 
 def calculate(mode, amount, days=None, gst_inclusive=False, deductions=0, fy=None, has_help=False, hours_per_day=None):
     fy, days = fy or CONFIG["default_fy"], float(days or CONFIG["default_days"])
