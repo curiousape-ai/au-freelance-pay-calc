@@ -19,7 +19,8 @@ def income_tax(taxable, fy=None):
 def medicare_levy(taxable, fy=None):
     taxable, yc = max(0.0, float(taxable)), year_config(fy)
     if taxable <= yc["medicare_lower"]: return 0.0
-    if taxable < yc["medicare_upper"]: return min((taxable-yc["medicare_lower"])*0.10, taxable*yc["medicare_levy"])
+    # ATO: a reduction applies when taxable income is equal to or less than the upper threshold.
+    if taxable <= yc["medicare_upper"]: return min((taxable-yc["medicare_lower"])*0.10, taxable*yc["medicare_levy"])
     return taxable * yc["medicare_levy"]
 
 def help_repayment(income, fy=None):
