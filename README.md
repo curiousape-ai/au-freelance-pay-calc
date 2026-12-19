@@ -10,7 +10,8 @@ Live: **https://au-freelance-pay-calc.netlify.app/**
 - FY2026–27 / FY2025–26 URL and local-storage state.
 - GST inclusive/exclusive calculations, 220 default billable days and configurable hours per day.
 - Deductions, Medicare, optional HELP/HECS, contractor super set-aside and employee super on top.
-- 23 day-rate, 11 employee-salary and 16 hourly-rate preset pages, plus preset index, methodology and custom 404.
+- 23 day-rate, 12 employee-salary and 16 hourly-rate preset pages, plus labelled scenario slices for weekly take-home targets, billable days, HELP, GST-inclusive rates and FY2025-26.
+- Preset index, methodology, custom 404, unique titles, breadcrumbs, and WebApplication / FAQPage / BreadcrumbList schema.
 - Netlify Forms tips-list capture and Plausible events: `calc_change`, `mode_change`, `print`, `lead_submit`.
 
 ## Fair Work award rates (not this product)
@@ -39,10 +40,11 @@ Estimate only, not tax, financial or legal advice. MLS, tax offsets, family/SAPT
 
 ```bash
 python3 scripts/check_parity.py
+python3 -m unittest discover -s scripts/tests -v
 python3 scripts/generate_site.py
 ```
 
-Never edit `public/` by hand; it is generated. The generator runs the parity gate and fails when `default_fy` is stale after the following 1 July.
+Never edit `public/` by hand; it is generated. The generator runs the parity gate and unit tests, and fails when `default_fy` is stale after the following 1 July. Scenario pages live in `scripts/scenario_pages.json` and reuse the same tax engines.
 
 ## Deploying
 
