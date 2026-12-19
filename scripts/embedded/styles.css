@@ -159,6 +159,7 @@ table.baked th {
   font-weight: 600;
 }
 table.baked td:last-child, table.baked th:last-child { text-align: right; font-weight: 700; }
+table.baked th[scope="row"] { font-weight: 500; color: var(--text); }
 table.neighbours td, table.neighbours th { text-align: right; }
 table.neighbours td:first-child, table.neighbours th:first-child { text-align: left; }
 table.neighbours tr.current td { background: rgba(61,214,198,.08); font-weight: 700; }

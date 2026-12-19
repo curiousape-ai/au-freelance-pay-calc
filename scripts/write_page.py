@@ -24,8 +24,8 @@ def neighbours(mode,amount):
   if amount not in items:return""
   i=items.index(amount);rows=[]
   for v in items[max(0,i-2):i+3]:
-    rr=T.calculate(mode,v,DAYS,False,0,FY);name=H.escape(label(v)) if v==amount else f'<a href="{path.format(v=v)}">{H.escape(label(v))}</a>';rows.append(f'<tr><td>{name}</td><td>{T.fmt_aud(rr["annualEx"])}</td><td>{T.fmt_aud(rr["takeHome"])}</td></tr>')
-  return f'<table class="baked neighbours"><caption>Nearby FY{FY} presets</caption><thead><tr><th>Preset</th><th>Annual</th><th>Take-home</th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
+    rr=T.calculate(mode,v,DAYS,False,0,FY);current=v==amount;name=H.escape(label(v)) if current else f'<a href="{path.format(v=v)}">{H.escape(label(v))}</a>';cls=' class="current"' if current else '';aria=' aria-current="page"' if current else '';rows.append(f'<tr{cls}><th scope="row"{aria}>{name}</th><td>{T.fmt_aud(rr["annualEx"])}</td><td>{T.fmt_aud(rr["takeHome"])}</td></tr>')
+  return f'<table class="baked neighbours"><caption>Nearby FY{FY} presets</caption><thead><tr><th scope="col">Preset</th><th scope="col">Annual</th><th scope="col">Take-home</th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
 
 def main():
   meta=json.loads(Path(sys.argv[1]).read_text());mode=meta["mode"];amount=int(meta["amount"]);r=T.calculate(mode,amount,DAYS,False,0,FY);faq=faqs(mode,amount,r);page_url=BASE+meta["path"]
