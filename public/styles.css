@@ -186,6 +186,7 @@ table.neighbours tr.current td { background: rgba(61,214,198,.08); font-weight: 
   .print-only { display: block; }
   a { color: #111; }
   #out-takehome { color: #111 !important; }
+  input[type=number], input[type=email], input[type=text] { background: #fff; color: #111; border-color: #bbb; }
 }
 .faq-list { margin: 0; padding: 0; list-style: none; }
 .faq-list li { margin-bottom: 14px; }
