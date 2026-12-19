@@ -58,8 +58,9 @@
   "scenario_pages": [
     "/1500-weekly-take-home/",
     "/2000-weekly-take-home/",
-    "/2500-weekly-take-home/"
+    "/2500-weekly-take-home/",
+    "/800-day-rate-180-days/"
   ],
-  "variant_pages": 53,
-  "total_urls_in_sitemap": 56
+  "variant_pages": 54,
+  "total_urls_in_sitemap": 57
 }
