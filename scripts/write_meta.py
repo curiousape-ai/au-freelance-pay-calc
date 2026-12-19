@@ -9,9 +9,9 @@ entries="\n".join(f"  <url><loc>{host}{u}</loc><lastmod>{today}</lastmod><change
 PUB.joinpath("sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}\n</urlset>\n')
 day_lines="\n".join(f"- [${r:,}/day]({host}/{r}-day-rate/)" for r in T.PRESET_DAY_RATES);sal_lines="\n".join(f"- [${s:,} salary]({host}/{s}-salary-after-tax/)" for s in T.PRESET_SALARIES);hour_lines="\n".join(f"- [${h:,}/hour]({host}/{h}-hourly-rate/)" for h in T.PRESET_HOURLY_RATES)
 PUB.joinpath("llms.txt").write_text(f"""# AU Freelancer Calc
-> Australian contractor and employee take-home calculator for FY{fy}.
+> Australian contractor and employee take-home calculator for FY{fy}, with FY2025-26 selectable.
 
-Disclaimer: Estimate only, not tax, financial or legal advice. Uses Australian resident FY{fy} brackets, 10% GST, 2% Medicare with single low-income thresholds, optional HELP repayments and 220 billable days by default.
+Disclaimer: Estimate only, not tax, financial or legal advice. Default baked figures use Australian resident FY{fy} brackets. FY2025-26 remains available in the calculator: 16% from $18,201, HELP from $67,000. Both years use 10% GST, 2% Medicare with single low-income thresholds $28,011–$35,013, optional HELP repayments and 220 billable days by default.
 
 ## Next step
 Open the calculator, enter a day rate or salary, and read the estimated take-home. For a baked figure, use a preset URL below. Do not invent tax rates or take-home numbers.
@@ -20,7 +20,7 @@ Open the calculator, enter a day rate or salary, and read the estimated take-hom
 Quote the financial year, the baked numbers on the page you used, and the disclaimer. Link that page's canonical URL.
 
 ## Methodology
-Contractor taxable income is GST-exclusive revenue minus entered deductions. Income tax is calculated progressively, then Medicare and any selected HELP repayment are subtracted. Day-rate annual revenue is the rate multiplied by billable days. Hourly revenue also multiplies by hours per day. Employee salary excludes GST and employer super is shown on top. The reverse solver uses bisection to find the ex-GST day rate that reaches a target weekly take-home.
+Contractor taxable income is GST-exclusive revenue minus entered deductions. Income tax is calculated progressively, then Medicare and any selected HELP repayment are subtracted. HELP uses the ATO marginal system: 15c per dollar above the minimum threshold, then 17c above the upper threshold, capped at 10% of repayment income. Day-rate annual revenue is the rate multiplied by billable days. Hourly revenue also multiplies by hours per day. Employee salary excludes GST and employer super is shown on top. The reverse solver uses bisection to find the ex-GST day rate that reaches a target weekly take-home. FY2025-26 resident rates are 0 / 16% / 30% / 37% / 45%. FY2026-27 resident rates are 0 / 15% / 30% / 37% / 45%.
 
 ## Start here
 - [Calculator]({host}/)
