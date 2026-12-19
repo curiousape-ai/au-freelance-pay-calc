@@ -3,7 +3,7 @@ from pathlib import Path
 
 CONFIG = json.loads((Path(__file__).resolve().parent / "cfg.json").read_text())
 PRESET_DAY_RATES = list(range(400, 1550, 50))
-PRESET_SALARIES = [60000,70000,80000,90000,100000,110000,120000,130000,150000,180000,200000]
+PRESET_SALARIES = [60000,70000,80000,90000,100000,110000,120000,130000,140000,150000,180000,200000]
 PRESET_HOURLY_RATES = list(range(50, 210, 10))
 
 def year_config(fy=None): return CONFIG["years"][fy or CONFIG["default_fy"]]

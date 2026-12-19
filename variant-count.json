@@ -33,6 +33,7 @@
     110000,
     120000,
     130000,
+    140000,
     150000,
     180000,
     200000
@@ -65,6 +66,6 @@
     "/800-day-rate-gst-inclusive/",
     "/800-day-rate-fy2025-26/"
   ],
-  "variant_pages": 58,
-  "total_urls_in_sitemap": 61
+  "variant_pages": 59,
+  "total_urls_in_sitemap": 62
 }
