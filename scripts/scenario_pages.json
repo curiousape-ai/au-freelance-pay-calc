@@ -61,5 +61,16 @@
     "desc": "Illustrative FY2026-27 take-home for an $800 Australian contractor day rate after resident tax, Medicare, and a HELP/HECS repayment.",
     "intro": "Illustrative scenario: $800 per day, GST exclusive, 220 billable days, with a HELP/HECS debt. Repayment uses taxable income only.",
     "related_html": "<p class=\"preset-index-link\">Compare the same rate <a href=\"/800-day-rate/\">without HELP</a>.</p>"
+  },
+  {
+    "mode": "day",
+    "amount": 800,
+    "gst_inclusive": true,
+    "path": "/800-day-rate-gst-inclusive/",
+    "title": "$800/day GST inclusive — FY2026-27 contractor take-home (Australia)",
+    "h1": "$800/day GST-inclusive contractor calculator",
+    "desc": "Illustrative FY2026-27 take-home when an $800 Australian contractor day rate already includes 10% GST.",
+    "intro": "Illustrative scenario: $800 per day GST inclusive, over 220 billable days. Taxable income uses the GST-exclusive amount.",
+    "related_html": "<p class=\"preset-index-link\">Compare the <a href=\"/800-day-rate/\">$800/day GST-exclusive preset</a>.</p>"
   }
 ]
