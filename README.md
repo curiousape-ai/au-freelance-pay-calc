@@ -27,7 +27,7 @@ Rates live in `scripts/cfg.json`, the single source used by the Python and JavaS
 
 | Item | FY2025–26 | FY2026–27 | Source |
 |---|---|---|---|
-| Resident brackets | 0 / 16% / 30% / 37% / 45% | 0 / 15% / 30% / 37% / 45% | [ATO resident rates](https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents/individual-income-tax-rates) |
+| Resident brackets | 0 / 16% / 30% / 37% / 45% | 0 / 15% / 30% / 37% / 45% | [ATO resident rates](https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents) |
 | Medicare levy | 2%; single shade $28,011–$35,013 | Same pair retained because a separate 2026–27 pair is not yet published | [ATO Medicare reduction](https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners) |
 | HELP marginal thresholds | $67,000 / $125,000 | $69,528 / $129,717 | [ATO study-loan rates](https://www.ato.gov.au/tax-rates-and-codes/study-and-training-support-loans-rates-and-repayment-thresholds) |
 | GST | 10% | 10% | [ATO GST](https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst) |
