@@ -63,6 +63,10 @@ def main():
 
     # Pre-flight: the two tax engines must agree before we bake pages.
     subprocess.check_call([sys.executable, str(HERE / "check_parity.py")], env=env)
+    subprocess.check_call(
+        [sys.executable, "-m", "unittest", "discover", "-s", str(HERE / "tests"), "-q"],
+        env=env,
+    )
 
     PUBLIC.mkdir(parents=True, exist_ok=True)
     for name in ("styles.css", "calc.js", "app.js", "favicon.svg", "og.png"):
