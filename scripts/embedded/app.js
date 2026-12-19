@@ -20,7 +20,7 @@
     $('#gst-hint').textContent=mode==='target'?'Target mode is solved ex GST.':mode==='employee'?'Employee salaries do not include GST.':'Choose whether the entered amount includes GST.';
     $('#badge-fy').textContent=fy;$$('.current-fy').forEach(el=>el.textContent=fy);
   }
-  function sync(){const state={mode,gst:gstInclusive?'inc':'ex',fy,amount:amount.value,days:days.value,ded:ded.value,hours:hours.value,help:help.checked?'1':'0'};try{history.replaceState(null,'',location.pathname+'?'+new URLSearchParams(state));localStorage.setItem('aucalc',JSON.stringify(state))}catch(e){}}
+  function sync(){const state={mode,gst:gstInclusive?'inc':'ex',fy,amount:amount.value,days:days.value,ded:ded.value,hours:hours.value,help:help.checked?'1':'0'};try{history.replaceState(null,'',location.pathname+'?'+new URLSearchParams(state));if(isHome)localStorage.setItem('aucalc',JSON.stringify(state))}catch(e){}}
   function changedFromBake(){return mode!==preset.mode||String(amount.value)!==String(preset.amount)||gstInclusive!==(preset.gst==='inc')||(Number(days.value)||CFG.default_days)!==Number(preset.days||CFG.default_days)||(Number(ded.value)||0)!==0||fy!==preset.fy||help.checked!==(preset.help==='1')}
   function updateBaked(r){const changed=changedFromBake();$$('table.baked').forEach(t=>t.hidden=changed);if(changed){$('#answer-heading').textContent='Your estimate';$('#quick-answer').textContent=`Estimated FY${fy} take-home is ${F.fmtAUD(r.takeHome)} a year (${F.fmtAUD(r.weeklyTakeHome)} a week) from ${F.fmtAUD(r.annualEx)} taxable revenue before deductions. This is an estimate, not advice.`}}
   function recalc(trackChange){
