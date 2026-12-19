@@ -3,7 +3,7 @@
   window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)};
   const params=new URLSearchParams(location.search), isHome=/^\/(index\.html)?$/.test(location.pathname);
   let saved=null;try{saved=isHome?JSON.parse(localStorage.getItem('aucalc')||'null'):null}catch(e){}
-  const preset={mode:document.body.dataset.presetMode||'day',amount:document.body.dataset.presetAmount||'800',gst:document.body.dataset.presetGst||'ex',fy:document.body.dataset.presetFy||CFG.default_fy};
+  const preset={mode:document.body.dataset.presetMode||'day',amount:document.body.dataset.presetAmount||'800',gst:document.body.dataset.presetGst||'ex',fy:document.body.dataset.presetFy||CFG.default_fy,days:document.body.dataset.presetDays||CFG.default_days,help:document.body.dataset.presetHelp||'0'};
   let mode=params.get('mode')||(saved&&saved.mode)||preset.mode;
   let gstInclusive=(params.get('gst')||(saved&&saved.gst)||preset.gst)==='inc';
   let fy=params.get('fy')||(saved&&saved.fy)||preset.fy;
@@ -35,7 +35,7 @@
   function setMode(value,user){mode=['day','annual','target','employee','hourly'].includes(value)?value:'day';if(mode==='target'||mode==='employee')gstInclusive=false;updateControls();recalc(user);if(user)track('mode_change',{mode})}
   function setGst(value){if(mode==='target'||mode==='employee')return;gstInclusive=value;updateControls();recalc(true)}
   function setFy(value){if(CFG.years[value])fy=value;updateControls();recalc(true)}
-  amount.value=params.get('amount')||(saved&&saved.amount)||preset.amount;days.value=params.get('days')||(saved&&saved.days)||CFG.default_days;ded.value=params.get('ded')||(saved&&saved.ded)||'0';hours.value=params.get('hours')||(saved&&saved.hours)||CFG.default_hours_per_day;help.checked=(params.get('help')||(saved&&saved.help)||'0')==='1';
+  amount.value=params.get('amount')||(saved&&saved.amount)||preset.amount;days.value=params.get('days')||(saved&&saved.days)||preset.days||CFG.default_days;ded.value=params.get('ded')||(saved&&saved.ded)||'0';hours.value=params.get('hours')||(saved&&saved.hours)||CFG.default_hours_per_day;help.checked=(params.get('help')||(saved&&saved.help)||preset.help||'0')==='1';
   $$('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode,true)));$$('[data-gst]').forEach(b=>b.addEventListener('click',()=>setGst(b.dataset.gst==='inc')));$$('[data-fy]').forEach(b=>b.addEventListener('click',()=>setFy(b.dataset.fy)));[amount,days,ded,hours,help].forEach(el=>el.addEventListener('input',()=>recalc(true)));setMode(mode,false);
   $('#print-btn')?.addEventListener('click',()=>{track('print',{mode,fy});window.print()});
   $('#hero-cta')?.addEventListener('click',e=>{e.preventDefault();amount.focus();amount.select();amount.scrollIntoView({block:'center'})});

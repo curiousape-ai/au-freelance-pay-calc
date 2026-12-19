@@ -75,3 +75,7 @@ Fair Work Modern Award pay rates, including Hospitality MA000009 and Restaurant 
 - [$180/hour](https://au-freelance-pay-calc.netlify.app/180-hourly-rate/)
 - [$190/hour](https://au-freelance-pay-calc.netlify.app/190-hourly-rate/)
 - [$200/hour](https://au-freelance-pay-calc.netlify.app/200-hourly-rate/)
+
+## Scenario slices
+These pages reuse the calculator tax math with a labelled change to days, GST, HELP, financial year or target take-home. They are illustrative scenarios, not market rates.
+- Scenario pages are added as labelled calculator slices, not market-rate claims.

@@ -3,11 +3,12 @@ from pathlib import Path
 import html,json,os,sys
 sys.path.insert(0,str(Path(__file__).resolve().parent));import taxlib as T
 ROOT=Path(__file__).resolve().parent.parent;PUB=ROOT/"public";cfg=T.CONFIG;fy=cfg["default_fy"];yc=cfg["years"][fy];host=os.environ.get("SITE_BASE_URL",cfg["base_url"]).rstrip("/");today=date.today().isoformat()
-urls=["/","/presets/","/how-it-works/"]+[f"/{r}-day-rate/" for r in T.PRESET_DAY_RATES]+[f"/{s}-salary-after-tax/" for s in T.PRESET_SALARIES]+[f"/{h}-hourly-rate/" for h in T.PRESET_HOURLY_RATES]
+SCENARIOS=json.loads((ROOT/"scripts"/"scenario_pages.json").read_text())
+urls=["/","/presets/","/how-it-works/"]+[f"/{r}-day-rate/" for r in T.PRESET_DAY_RATES]+[f"/{s}-salary-after-tax/" for s in T.PRESET_SALARIES]+[f"/{h}-hourly-rate/" for h in T.PRESET_HOURLY_RATES]+[s["path"] for s in SCENARIOS]
 PUB.joinpath("robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {host}/sitemap.xml\n\n# LLM summary: {host}/llms.txt\n")
 entries="\n".join(f"  <url><loc>{host}{u}</loc><lastmod>{today}</lastmod><changefreq>monthly</changefreq><priority>{'1.0' if u=='/' else '0.8'}</priority></url>" for u in urls)
 PUB.joinpath("sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}\n</urlset>\n')
-day_lines="\n".join(f"- [${r:,}/day]({host}/{r}-day-rate/)" for r in T.PRESET_DAY_RATES);sal_lines="\n".join(f"- [${s:,} salary]({host}/{s}-salary-after-tax/)" for s in T.PRESET_SALARIES);hour_lines="\n".join(f"- [${h:,}/hour]({host}/{h}-hourly-rate/)" for h in T.PRESET_HOURLY_RATES)
+day_lines="\n".join(f"- [${r:,}/day]({host}/{r}-day-rate/)" for r in T.PRESET_DAY_RATES);sal_lines="\n".join(f"- [${s:,} salary]({host}/{s}-salary-after-tax/)" for s in T.PRESET_SALARIES);hour_lines="\n".join(f"- [${h:,}/hour]({host}/{h}-hourly-rate/)" for h in T.PRESET_HOURLY_RATES);scenario_lines="\n".join(f"- [{s['h1']}]({host}{s['path']})" for s in SCENARIOS) or "- Scenario pages are added as labelled calculator slices, not market-rate claims."
 PUB.joinpath("llms.txt").write_text(f"""# AU Freelancer Calc
 > Australian contractor and employee take-home calculator for FY{fy}, with FY2025-26 selectable.
 
@@ -38,6 +39,10 @@ Fair Work Modern Award pay rates, including Hospitality MA000009 and Restaurant 
 
 ## Hourly rates
 {hour_lines}
+
+## Scenario slices
+These pages reuse the calculator tax math with a labelled change to days, GST, HELP, financial year or target take-home. They are illustrative scenarios, not market rates.
+{scenario_lines}
 """)
 
 def shell(title,h1,body,desc,path,robots=None):
@@ -56,12 +61,20 @@ def shell(title,h1,body,desc,path,robots=None):
 
 def preset_rows(items,mode,path,label):
   return "".join(f'<tr><th scope="row"><a href="{path.format(v=v)}">{label(v)}</a></th><td>{T.fmt_aud(T.calculate(mode,v,fy=fy)["takeHome"])}</td></tr>' for v in items)
-rows=preset_rows(T.PRESET_DAY_RATES,"day","/{v}-day-rate/",lambda v:f"${v:,}/day")+preset_rows(T.PRESET_SALARIES,"employee","/{v}-salary-after-tax/",lambda v:f"${v:,} salary")+preset_rows(T.PRESET_HOURLY_RATES,"hourly","/{v}-hourly-rate/",lambda v:f"${v:,}/hour")
+def scenario_take_home(s):
+  fy=s.get("fy") or fy_default; days=s.get("days") or cfg["default_days"]; help_=bool(s.get("has_help")); gst=bool(s.get("gst_inclusive"))
+  if s["mode"]=="target":
+    solved=T.solve_day_rate_for_weekly_take_home(s["amount"],days,0,fy,help_)
+    return T.calculate("day",solved,days,False,0,fy,help_)["takeHome"]
+  return T.calculate(s["mode"],s["amount"],days,gst,0,fy,help_)["takeHome"]
+fy_default=fy
+scenario_rows="".join(f'<tr><th scope="row"><a href="{s["path"]}">{html.escape(s["h1"])}</a></th><td>{T.fmt_aud(scenario_take_home(s))}</td></tr>' for s in SCENARIOS)
+rows=preset_rows(T.PRESET_DAY_RATES,"day","/{v}-day-rate/",lambda v:f"${v:,}/day")+preset_rows(T.PRESET_SALARIES,"employee","/{v}-salary-after-tax/",lambda v:f"${v:,} salary")+preset_rows(T.PRESET_HOURLY_RATES,"hourly","/{v}-hourly-rate/",lambda v:f"${v:,}/hour")+scenario_rows
 (PUB/"presets").mkdir(exist_ok=True);(PUB/"presets"/"index.html").write_text(shell(f"All AU contractor rate presets — take-home FY{fy} (Australia)","All calculator presets",f'<section class="card"><div class="table-scroll"><table class="baked"><caption>FY{fy} take-home by preset</caption><thead><tr><th scope="col">Preset</th><th scope="col">Estimated take-home</th></tr></thead><tbody>{rows}</tbody></table></div></section>',f"Browse every baked Australian contractor day-rate, hourly-rate and employee-salary preset with FY{fy} take-home estimates.","/presets/"))
 method=f'''<section class="card"><h2>Billable-day arithmetic</h2><p>The default is 220 billable days: roughly 260 weekdays minus annual leave, public holidays, sick days and non-billable time. Change it to match your workload.</p><h2>Taxable income and GST</h2><p>For contractors, taxable income is GST-exclusive revenue minus entered deductions. GST collected is not treated as income because it is remitted through BAS.</p><h2>Tax, Medicare and HELP</h2><p>Resident income tax uses FY{fy} progressive brackets. Medicare uses the 2% single-person calculation and low-income shade. HELP is optional and uses the FY{fy} marginal repayment thresholds.</p><h2>Reverse solver</h2><p>The target mode repeatedly tests an ex-GST day rate until its estimated weekly take-home matches the target. It uses the same tax calculation as the forward modes.</p><h2>Exclusions</h2><p>Medicare levy surcharge, tax offsets, family and SAPTO thresholds, company and PSI structures are excluded. This is an estimate, not advice.</p></section>'''
 (PUB/"how-it-works").mkdir(exist_ok=True);(PUB/"how-it-works"/"index.html").write_text(shell(f"How AU Freelancer Calc estimates take-home — FY{fy} (Australia)","How this calculator works",method,f"How AU Freelancer Calc turns a day rate into GST, resident tax, Medicare and estimated FY{fy} take-home. Estimate only, not advice.","/how-it-works/"))
 PUB.joinpath("404.html").write_text(shell("Page not found — AU Freelancer Calc (Australia)","That rate isn't a preset yet",'<section class="card"><p>Try the <a href="/">full calculator</a> for any rate, or browse the <a href="/presets/">preset index</a>.</p></section>',"That rate is not a baked preset. Use the full Australian contractor calculator or browse take-home presets.","/404.html","noindex, nofollow"))
 award='''<section class="card"><p>This site estimates Australian contractor and employee take-home from a day rate, hourly rate or salary. It is not a Fair Work Modern Award pay-rate catalogue.</p><h2>Where the MAPD spike lives</h2><p>A prior Astro spike baked 112 adult pages for Hospitality Industry Award MA000009 and Restaurant Industry Award MA000119 from the Fair Work Commission MAPD API (CC BY 4.0). No invented rates.</p><p>That spike is on Origin <a href="https://cursor.com/codebase/apelabs/tmp-48b0e8ec6921b320">apelabs/tmp-48b0e8ec6921b320</a> (git clone <a href="https://origin.cursor.com/apelabs/tmp-48b0e8ec6921b320.git">https://origin.cursor.com/apelabs/tmp-48b0e8ec6921b320.git</a>, agent <a href="https://cursor.com/agents/bc-5458a411">bc-5458a411</a>).</p><p>Those pages need their own durable GitHub repository. They do not belong in this freelancer calculator.</p><h2>What to use this site for</h2><p>Open the <a href="/">freelancer calculator</a> to estimate take-home. Confirm award rates on the Fair Work Commission MAPD source, not here.</p></section>'''
 (PUB/"award-rates").mkdir(exist_ok=True);(PUB/"award-rates"/"index.html").write_text(shell("Fair Work award rates are not this calculator (Australia)","Award rates are not this calculator",award,"AU Freelancer Calc estimates contractor take-home. Fair Work MAPD award-rate pages need their own GitHub repository.","/award-rates/","noindex, follow"))
-ROOT.joinpath("variant-count.json").write_text(json.dumps({"day_rates":T.PRESET_DAY_RATES,"salaries":T.PRESET_SALARIES,"hourly_rates":T.PRESET_HOURLY_RATES,"variant_pages":len(urls)-3,"total_urls_in_sitemap":len(urls)},indent=2))
+ROOT.joinpath("variant-count.json").write_text(json.dumps({"day_rates":T.PRESET_DAY_RATES,"salaries":T.PRESET_SALARIES,"hourly_rates":T.PRESET_HOURLY_RATES,"scenario_pages":[s["path"] for s in SCENARIOS],"variant_pages":len(urls)-3,"total_urls_in_sitemap":len(urls)},indent=2))
 print("meta written",len(urls),"urls")

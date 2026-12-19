@@ -7,7 +7,7 @@
 <script nonce="auc-jsonld" type="application/ld+json">__FAQ_JSON_LD__</script>
 <script defer data-domain="__ANALYTICS_DOMAIN__" src="https://plausible.io/js/script.js"></script>
 </head>
-<body data-preset-mode="__PRESET_MODE__" data-preset-amount="__PRESET_AMOUNT__" data-preset-gst="ex" data-preset-fy="__FY__">
+<body data-preset-mode="__PRESET_MODE__" data-preset-amount="__PRESET_AMOUNT__" data-preset-gst="__PRESET_GST__" data-preset-fy="__FY__" data-preset-days="__DAYS__" data-preset-help="__PRESET_HELP__">
 <a class="skip-link" href="#main">Skip to calculator</a>
 <main class="wrap" id="main">
 __BREADCRUMB__
@@ -25,7 +25,7 @@ __BREADCRUMB__
   <p class="hint gst-hint" id="gst-hint">__GST_HINT__</p>
   <div class="grid grid-2"><div><label id="amount-label" for="amount">__AMOUNT_LABEL__</label><input id="amount" name="amount" type="number" min="0" step="1" inputmode="decimal" value="__PRESET_AMOUNT__"></div><div><label for="days">Billable days / year</label><input id="days" name="days" type="number" min="1" max="365" step="1" value="__DAYS__"></div></div>
   <div class="grid grid-2 fields-row"><div><label for="deductions">Deductions / year (AUD, optional)</label><input id="deductions" name="deductions" type="number" min="0" step="100" inputmode="decimal" value="0"></div><div id="hours-field" hidden><label for="hours">Hours / day</label><input id="hours" name="hours" type="number" min="1" max="24" step="0.5" value="8"></div></div>
-  <label class="check"><input id="has-help" type="checkbox"> I have a HELP/HECS debt</label>
+  <label class="check"><input id="has-help" type="checkbox"__HELP_CHECKED__> I have a HELP/HECS debt</label>
   <p class="hint" id="gst-threshold-hint" hidden>Under $75,000 turnover, GST registration is optional. If you are not registered, use GST exclusive and ignore the GST cards.</p>
 </section>
 
