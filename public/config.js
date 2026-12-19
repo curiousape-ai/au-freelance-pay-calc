@@ -92,7 +92,7 @@ window.AU_CALC_CONFIG = {
   "sources": [
     {
       "label": "Australian resident income tax rates",
-      "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents/individual-income-tax-rates"
+      "url": "https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"
     },
     {
       "label": "Medicare levy reduction for low-income earners",

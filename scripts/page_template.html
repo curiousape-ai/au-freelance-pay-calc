@@ -2,28 +2,30 @@
 <html lang="en-AU"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>__OG_TITLE__</title><meta name="description" content="__OG_DESC__"><link rel="canonical" href="__CANONICAL__">
-<meta property="og:type" content="website"><meta property="og:title" content="__OG_TITLE__"><meta property="og:description" content="__OG_DESC__"><meta property="og:url" content="__CANONICAL__"><meta property="og:image" content="__OG_IMAGE__"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_AU"><meta property="og:site_name" content="AU Freelancer Calc"><meta property="og:title" content="__OG_TITLE__"><meta property="og:description" content="__OG_DESC__"><meta property="og:url" content="__CANONICAL__"><meta property="og:image" content="__OG_IMAGE__"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="__OG_TITLE__"><meta name="twitter:description" content="__OG_DESC__"><meta name="twitter:image" content="__OG_IMAGE__"><meta name="theme-color" content="#0b1220">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/styles.css">
 <script nonce="auc-jsonld" type="application/ld+json">__FAQ_JSON_LD__</script>
 <script defer data-domain="__ANALYTICS_DOMAIN__" src="https://plausible.io/js/script.js"></script>
 </head>
-<body data-preset-mode="__PRESET_MODE__" data-preset-amount="__PRESET_AMOUNT__" data-preset-gst="ex" data-preset-fy="__FY__">
-<div class="wrap">
+<body data-preset-mode="__PRESET_MODE__" data-preset-amount="__PRESET_AMOUNT__" data-preset-gst="__PRESET_GST__" data-preset-fy="__FY__" data-preset-days="__DAYS__" data-preset-help="__PRESET_HELP__">
+<a class="skip-link" href="#main">Skip to calculator</a>
+<main class="wrap" id="main">
+__BREADCRUMB__
 <header class="hero"><div><div class="badge">FY<span id="badge-fy">__FY__</span> · Estimate only</div><h1>__H1__</h1><p class="sub">__INTRO__</p></div>__HERO_CTA__</header>
 <section class="card answer-first"><h2 id="answer-heading">__ANSWER_HEADING__</h2><p id="quick-answer">__ANSWER__</p></section>
 
 <section class="card inputs-card">
   <div class="controls-row">
     <div class="seg mode-seg" role="group" aria-label="Input mode">
-      <button type="button" data-mode="day">Day rate</button><button type="button" data-mode="annual">Annual revenue</button><button type="button" data-mode="target">Target take-home</button><button type="button" data-mode="employee">Employee salary</button><button type="button" data-mode="hourly">Hourly rate</button>
+      <button type="button" data-mode="day" aria-pressed="false">Day rate</button><button type="button" data-mode="annual" aria-pressed="false">Annual revenue</button><button type="button" data-mode="target" aria-pressed="false">Target take-home</button><button type="button" data-mode="employee" aria-pressed="false">Employee salary</button><button type="button" data-mode="hourly" aria-pressed="false">Hourly rate</button>
     </div>
-    <div class="seg" id="gst-seg" role="group" aria-label="GST mode"><button type="button" data-gst="ex">GST exclusive</button><button type="button" data-gst="inc">GST inclusive</button></div>
+    <div class="seg" id="gst-seg" role="group" aria-label="GST mode"><button type="button" data-gst="ex" aria-pressed="false">GST exclusive</button><button type="button" data-gst="inc" aria-pressed="false">GST inclusive</button></div>
   </div>
-  <div class="seg fy-seg" role="group" aria-label="Financial year"><button type="button" data-fy="2026-27">FY2026-27</button><button type="button" data-fy="2025-26">FY2025-26</button></div>
+  <div class="seg fy-seg" role="group" aria-label="Financial year"><button type="button" data-fy="2026-27" aria-pressed="false">FY2026-27</button><button type="button" data-fy="2025-26" aria-pressed="false">FY2025-26</button></div>
   <p class="hint gst-hint" id="gst-hint">__GST_HINT__</p>
   <div class="grid grid-2"><div><label id="amount-label" for="amount">__AMOUNT_LABEL__</label><input id="amount" name="amount" type="number" min="0" step="1" inputmode="decimal" value="__PRESET_AMOUNT__"></div><div><label for="days">Billable days / year</label><input id="days" name="days" type="number" min="1" max="365" step="1" value="__DAYS__"></div></div>
-  <div class="grid grid-2 fields-row"><div><label for="deductions">Deductions / year (AUD, optional)</label><input id="deductions" name="deductions" type="number" min="0" step="100" inputmode="decimal" value="0"></div><div id="hours-field"><label for="hours">Hours / day</label><input id="hours" name="hours" type="number" min="1" max="24" step="0.5" value="8"></div></div>
-  <label class="check"><input id="has-help" type="checkbox"> I have a HELP/HECS debt</label>
+  <div class="grid grid-2 fields-row"><div><label for="deductions">Deductions / year (AUD, optional)</label><input id="deductions" name="deductions" type="number" min="0" step="100" inputmode="decimal" value="0"></div><div id="hours-field" hidden><label for="hours">Hours / day</label><input id="hours" name="hours" type="number" min="1" max="24" step="0.5" value="8"></div></div>
+  <label class="check"><input id="has-help" type="checkbox"__HELP_CHECKED__> I have a HELP/HECS debt</label>
   <p class="hint" id="gst-threshold-hint" hidden>Under $75,000 turnover, GST registration is optional. If you are not registered, use GST exclusive and ignore the GST cards.</p>
 </section>
 
@@ -38,7 +40,7 @@
     <div class="stat"><div class="k">Effective tax rate</div><div class="v" id="out-eff">__V_EFF__</div></div><div class="stat"><div class="k">GST / year</div><div class="v" id="out-gst-annual">__V_GST__</div></div><div class="stat"><div class="k">Weekly gross (ex GST)</div><div class="v" id="out-weekly">__V_WEEKLY__</div><div class="hint"><span id="out-days">__DAYS__</span> days/year</div></div>
     <div class="stat"><div class="k" id="super-label">Super set-aside (__SG_PCT__%)</div><div class="v" id="out-super">__V_SUPER__</div></div><div class="stat"><div class="k">Take-home after super set-aside</div><div class="v" id="out-takehome-super">__V_TAKE_SUPER__</div></div>
   </div>
-  <table class="baked"><caption>__CAPTION__</caption><thead><tr><th>Item</th><th>AUD</th></tr></thead><tbody><tr><td>Annual income</td><td>__V_ANNUAL_EX__</td></tr><tr><td>Income tax</td><td>__V_TAX__</td></tr><tr><td>Medicare levy</td><td>__V_MEDICARE__</td></tr><tr><td>Estimated take-home</td><td>__V_TAKE__</td></tr></tbody></table>__NEIGHBOURS__
+  <div class="table-scroll"><table class="baked"><caption>__CAPTION__</caption><thead><tr><th scope="col">Item</th><th scope="col">AUD</th></tr></thead><tbody><tr><th scope="row">Annual income</th><td>__V_ANNUAL_EX__</td></tr><tr><th scope="row">Income tax</th><td>__V_TAX__</td></tr><tr><th scope="row">Medicare levy</th><td>__V_MEDICARE__</td></tr>__HELP_ROW__<tr><th scope="row">__SUPER_ROW_LABEL__</th><td>__V_SUPER__</td></tr><tr><th scope="row">Estimated take-home</th><td>__V_TAKE__</td></tr><tr><th scope="row">Take-home after super</th><td>__V_TAKE_SUPER__</td></tr></tbody></table></div>__NEIGHBOURS__
 </section>
 __NEXT_STEP__
 <section class="card"><h2>Get occasional AU contractor tips</h2><p class="sub lead-copy">Useful rate, tax and freelancing notes. No spam. Unsubscribe anytime. For a cheat-sheet now, use “Print / save PDF” above.</p><form id="lead-form" name="lead" method="post" data-netlify="true" netlify-honeypot="bot-field" action="/"><div class="grid grid-2"><div><label for="name">Name (optional)</label><input id="name" name="name" type="text" autocomplete="name"></div><div><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div></div><p class="sr-only"><label>Do not fill: <input name="bot-field"></label></p><input type="hidden" name="form-name" value="lead"><div class="submit-row"><button class="primary" type="submit">Send me occasional AU contractor tips</button></div><div id="form-msg" class="form-msg" role="status"></div></form></section>
@@ -46,5 +48,5 @@ __PRESETS__
 <section class="card"><h2>About this calculator</h2><p>Ian Hunt built this calculator in Australia through Curious Ape to make contractor rate decisions less opaque. Rates are re-checked every July and after each federal budget.</p><p>Last updated: __DATE_MODIFIED__ · Rates last checked: __LAST_CHECKED__ (FY<span class="current-fy">__FY__</span>).</p></section>
 <section class="card"><h2>FAQ</h2><ul class="faq-list">__FAQ_ITEMS__</ul></section>
 <section class="card"><h2>Disclaimer and sources</h2><p class="disclaimer">Estimate only, not tax, financial or legal advice. Actual tax depends on your circumstances. Confirm figures with the ATO or a registered tax agent.</p><ul class="sources">__SOURCES__</ul><p class="source-note">__MEDICARE_NOTE__</p></section>
-<footer><p><strong>AU Freelancer Calc</strong> — Australian contractor and employee estimate</p><p><a href="/presets/">All presets</a> · <a href="/how-it-works/">How it works</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a></p></footer>
-</div><script src="/config.js"></script><script src="/calc.js"></script><script src="/app.js"></script></body></html>
+<footer><p><strong>AU Freelancer Calc</strong> — Australian contractor and employee estimate</p><nav aria-label="Site"><a href="/">Calculator</a> · <a href="/presets/">All presets</a> · <a href="/how-it-works/">How it works</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a></nav></footer>
+</main><script src="/config.js"></script><script src="/calc.js"></script><script src="/app.js"></script></body></html>

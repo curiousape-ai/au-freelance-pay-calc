@@ -33,6 +33,7 @@
     110000,
     120000,
     130000,
+    140000,
     150000,
     180000,
     200000
@@ -55,6 +56,16 @@
     190,
     200
   ],
-  "variant_pages": 50,
-  "total_urls_in_sitemap": 53
+  "scenario_pages": [
+    "/1500-weekly-take-home/",
+    "/2000-weekly-take-home/",
+    "/2500-weekly-take-home/",
+    "/800-day-rate-180-days/",
+    "/800-day-rate-240-days/",
+    "/800-day-rate-help/",
+    "/800-day-rate-gst-inclusive/",
+    "/800-day-rate-fy2025-26/"
+  ],
+  "variant_pages": 59,
+  "total_urls_in_sitemap": 62
 }

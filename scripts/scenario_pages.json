@@ -1,0 +1,87 @@
+[
+  {
+    "mode": "target",
+    "amount": 1500,
+    "path": "/1500-weekly-take-home/",
+    "title": "$1,500 weekly take-home — required contractor day rate FY2026-27 (Australia)",
+    "h1": "$1,500 weekly take-home: required contractor day rate",
+    "desc": "Solve the GST-exclusive Australian contractor day rate needed for about $1,500 weekly take-home in FY2026-27 over 220 billable days.",
+    "intro": "Illustrative target scenario: $1,500 weekly take-home, GST exclusive, 220 billable days. This is calculator math, not a market rate.",
+    "related_html": "<p class=\"preset-index-link\">Open the <a href=\"/?mode=target&amp;amount=1500\">full calculator in target mode</a> or compare the <a href=\"/800-day-rate/\">$800/day preset</a>.</p>"
+  },
+  {
+    "mode": "target",
+    "amount": 2000,
+    "path": "/2000-weekly-take-home/",
+    "title": "$2,000 weekly take-home — required contractor day rate FY2026-27 (Australia)",
+    "h1": "$2,000 weekly take-home: required contractor day rate",
+    "desc": "Solve the GST-exclusive Australian contractor day rate needed for about $2,000 weekly take-home in FY2026-27 over 220 billable days.",
+    "intro": "Illustrative target scenario: $2,000 weekly take-home, GST exclusive, 220 billable days. This is calculator math, not a market rate.",
+    "related_html": "<p class=\"preset-index-link\">Compare <a href=\"/1500-weekly-take-home/\">$1,500/week</a> or the <a href=\"/800-day-rate/\">$800/day preset</a>.</p>"
+  },
+  {
+    "mode": "target",
+    "amount": 2500,
+    "path": "/2500-weekly-take-home/",
+    "title": "$2,500 weekly take-home — required contractor day rate FY2026-27 (Australia)",
+    "h1": "$2,500 weekly take-home: required contractor day rate",
+    "desc": "Solve the GST-exclusive Australian contractor day rate needed for about $2,500 weekly take-home in FY2026-27 over 220 billable days.",
+    "intro": "Illustrative target scenario: $2,500 weekly take-home, GST exclusive, 220 billable days. This is calculator math, not a market rate.",
+    "related_html": "<p class=\"preset-index-link\">Compare <a href=\"/2000-weekly-take-home/\">$2,000/week</a> or the <a href=\"/1000-day-rate/\">$1,000/day preset</a>.</p>"
+  },
+  {
+    "mode": "day",
+    "amount": 800,
+    "days": 180,
+    "path": "/800-day-rate-180-days/",
+    "title": "$800/day over 180 billable days — FY2026-27 take-home (Australia)",
+    "h1": "$800/day over 180 billable days",
+    "desc": "Illustrative FY2026-27 take-home for an $800 Australian contractor day rate over 180 billable days, GST exclusive.",
+    "intro": "Illustrative scenario: $800 per day, GST exclusive, over 180 billable days. Use this when leave or downtime cuts the default 220-day year.",
+    "related_html": "<p class=\"preset-index-link\">Compare the default <a href=\"/800-day-rate/\">$800/day over 220 days</a>.</p>"
+  },
+  {
+    "mode": "day",
+    "amount": 800,
+    "days": 240,
+    "path": "/800-day-rate-240-days/",
+    "title": "$800/day over 240 billable days — FY2026-27 take-home (Australia)",
+    "h1": "$800/day over 240 billable days",
+    "desc": "Illustrative FY2026-27 take-home for an $800 Australian contractor day rate over 240 billable days, GST exclusive.",
+    "intro": "Illustrative scenario: $800 per day, GST exclusive, over 240 billable days. Use this for a heavier billing year than the 220-day default.",
+    "related_html": "<p class=\"preset-index-link\">Compare <a href=\"/800-day-rate-180-days/\">180 days</a> or the default <a href=\"/800-day-rate/\">220 days</a>.</p>"
+  },
+  {
+    "mode": "day",
+    "amount": 800,
+    "has_help": true,
+    "path": "/800-day-rate-help/",
+    "title": "$800/day with HELP repayment — FY2026-27 take-home (Australia)",
+    "h1": "$800/day contractor take-home with HELP/HECS",
+    "desc": "Illustrative FY2026-27 take-home for an $800 Australian contractor day rate after resident tax, Medicare, and a HELP/HECS repayment.",
+    "intro": "Illustrative scenario: $800 per day, GST exclusive, 220 billable days, with a HELP/HECS debt. Repayment uses taxable income only.",
+    "related_html": "<p class=\"preset-index-link\">Compare the same rate <a href=\"/800-day-rate/\">without HELP</a>.</p>"
+  },
+  {
+    "mode": "day",
+    "amount": 800,
+    "gst_inclusive": true,
+    "path": "/800-day-rate-gst-inclusive/",
+    "title": "$800/day GST inclusive — FY2026-27 contractor take-home (Australia)",
+    "h1": "$800/day GST-inclusive contractor calculator",
+    "desc": "Illustrative FY2026-27 take-home when an $800 Australian contractor day rate already includes 10% GST.",
+    "intro": "Illustrative scenario: $800 per day GST inclusive, over 220 billable days. Taxable income uses the GST-exclusive amount.",
+    "related_html": "<p class=\"preset-index-link\">Compare the <a href=\"/800-day-rate/\">$800/day GST-exclusive preset</a>.</p>"
+  },
+  {
+    "mode": "day",
+    "amount": 800,
+    "fy": "2025-26",
+    "path": "/800-day-rate-fy2025-26/",
+    "title": "$800/day contractor take-home FY2025-26 (Australia)",
+    "h1": "$800/day contractor calculator (Australia, FY2025-26)",
+    "desc": "Baked FY2025-26 take-home for an $800 Australian contractor day rate using the 16% resident bracket, GST exclusive, over 220 days.",
+    "intro": "FY2025-26 comparison: $800 per day, GST exclusive, over 220 billable days. The live calculator can still switch years.",
+    "related_html": "<p class=\"preset-index-link\">Compare the default <a href=\"/800-day-rate/\">FY2026-27 $800/day preset</a>.</p>"
+  }
+]

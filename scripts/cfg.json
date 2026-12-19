@@ -17,7 +17,7 @@
   "gst_rate": 0.1, "sg_rate": 0.12, "gst_registration_threshold": 75000,
   "default_days": 220, "default_hours_per_day": 8,
   "sources": [
-    {"label":"Australian resident income tax rates","url":"https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents/individual-income-tax-rates"},
+    {"label":"Australian resident income tax rates","url":"https://www.ato.gov.au/tax-rates-and-codes/tax-rates-australian-residents"},
     {"label":"Medicare levy reduction for low-income earners","url":"https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners"},
     {"label":"Study and training loan repayment thresholds","url":"https://www.ato.gov.au/tax-rates-and-codes/study-and-training-support-loans-rates-and-repayment-thresholds"},
     {"label":"GST overview","url":"https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst"}

@@ -3,7 +3,7 @@
   window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)};
   const params=new URLSearchParams(location.search), isHome=/^\/(index\.html)?$/.test(location.pathname);
   let saved=null;try{saved=isHome?JSON.parse(localStorage.getItem('aucalc')||'null'):null}catch(e){}
-  const preset={mode:document.body.dataset.presetMode||'day',amount:document.body.dataset.presetAmount||'800',gst:document.body.dataset.presetGst||'ex',fy:document.body.dataset.presetFy||CFG.default_fy};
+  const preset={mode:document.body.dataset.presetMode||'day',amount:document.body.dataset.presetAmount||'800',gst:document.body.dataset.presetGst||'ex',fy:document.body.dataset.presetFy||CFG.default_fy,days:document.body.dataset.presetDays||CFG.default_days,help:document.body.dataset.presetHelp||'0'};
   let mode=params.get('mode')||(saved&&saved.mode)||preset.mode;
   let gstInclusive=(params.get('gst')||(saved&&saved.gst)||preset.gst)==='inc';
   let fy=params.get('fy')||(saved&&saved.fy)||preset.fy;
@@ -20,8 +20,8 @@
     $('#gst-hint').textContent=mode==='target'?'Target mode is solved ex GST.':mode==='employee'?'Employee salaries do not include GST.':'Choose whether the entered amount includes GST.';
     $('#badge-fy').textContent=fy;$$('.current-fy').forEach(el=>el.textContent=fy);
   }
-  function sync(){const state={mode,gst:gstInclusive?'inc':'ex',fy,amount:amount.value,days:days.value,ded:ded.value,hours:hours.value,help:help.checked?'1':'0'};try{history.replaceState(null,'',location.pathname+'?'+new URLSearchParams(state));localStorage.setItem('aucalc',JSON.stringify(state))}catch(e){}}
-  function changedFromBake(){return mode!==preset.mode||String(amount.value)!==String(preset.amount)||gstInclusive||(Number(days.value)||CFG.default_days)!==CFG.default_days||(Number(ded.value)||0)!==0||fy!==preset.fy||help.checked||mode==='hourly'}
+  function sync(){const state={mode,gst:gstInclusive?'inc':'ex',fy,amount:amount.value,days:days.value,ded:ded.value,hours:hours.value,help:help.checked?'1':'0'};try{history.replaceState(null,'',location.pathname+'?'+new URLSearchParams(state));if(isHome)localStorage.setItem('aucalc',JSON.stringify(state))}catch(e){}}
+  function changedFromBake(){return mode!==preset.mode||String(amount.value)!==String(preset.amount)||gstInclusive!==(preset.gst==='inc')||(Number(days.value)||CFG.default_days)!==Number(preset.days||CFG.default_days)||(Number(ded.value)||0)!==0||fy!==preset.fy||help.checked!==(preset.help==='1')}
   function updateBaked(r){const changed=changedFromBake();$$('table.baked').forEach(t=>t.hidden=changed);if(changed){$('#answer-heading').textContent='Your estimate';$('#quick-answer').textContent=`Estimated FY${fy} take-home is ${F.fmtAUD(r.takeHome)} a year (${F.fmtAUD(r.weeklyTakeHome)} a week) from ${F.fmtAUD(r.annualEx)} taxable revenue before deductions. This is an estimate, not advice.`}}
   function recalc(trackChange){
     const n=Number(amount.value)||0,d=Number(days.value)||CFG.default_days,dx=Number(ded.value)||0,h=Number(hours.value)||CFG.default_hours_per_day;
@@ -35,7 +35,7 @@
   function setMode(value,user){mode=['day','annual','target','employee','hourly'].includes(value)?value:'day';if(mode==='target'||mode==='employee')gstInclusive=false;updateControls();recalc(user);if(user)track('mode_change',{mode})}
   function setGst(value){if(mode==='target'||mode==='employee')return;gstInclusive=value;updateControls();recalc(true)}
   function setFy(value){if(CFG.years[value])fy=value;updateControls();recalc(true)}
-  amount.value=params.get('amount')||(saved&&saved.amount)||preset.amount;days.value=params.get('days')||(saved&&saved.days)||CFG.default_days;ded.value=params.get('ded')||(saved&&saved.ded)||'0';hours.value=params.get('hours')||(saved&&saved.hours)||CFG.default_hours_per_day;help.checked=(params.get('help')||(saved&&saved.help)||'0')==='1';
+  amount.value=params.get('amount')||(saved&&saved.amount)||preset.amount;days.value=params.get('days')||(saved&&saved.days)||preset.days||CFG.default_days;ded.value=params.get('ded')||(saved&&saved.ded)||'0';hours.value=params.get('hours')||(saved&&saved.hours)||CFG.default_hours_per_day;help.checked=(params.get('help')||(saved&&saved.help)||preset.help||'0')==='1';
   $$('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode,true)));$$('[data-gst]').forEach(b=>b.addEventListener('click',()=>setGst(b.dataset.gst==='inc')));$$('[data-fy]').forEach(b=>b.addEventListener('click',()=>setFy(b.dataset.fy)));[amount,days,ded,hours,help].forEach(el=>el.addEventListener('input',()=>recalc(true)));setMode(mode,false);
   $('#print-btn')?.addEventListener('click',()=>{track('print',{mode,fy});window.print()});
   $('#hero-cta')?.addEventListener('click',e=>{e.preventDefault();amount.focus();amount.select();amount.scrollIntoView({block:'center'})});
