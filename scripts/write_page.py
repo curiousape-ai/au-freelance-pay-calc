@@ -30,7 +30,7 @@ def neighbours(mode,amount):
 def main():
   meta=json.loads(Path(sys.argv[1]).read_text());mode=meta["mode"];amount=int(meta["amount"]);r=T.calculate(mode,amount,DAYS,False,0,FY);faq=faqs(mode,amount,r);page_url=BASE+meta["path"]
   person={"@type":"Person","@id":BASE+"/#author","name":CFG["author"]["name"],"url":CFG["author"]["url"],"sameAs":CFG["author"]["same_as"]};org={"@type":"Organization","@id":BASE+"/#publisher","name":CFG["publisher"]["name"],"url":CFG["publisher"]["url"],"sameAs":CFG["publisher"]["same_as"]}
-  app={"@type":"WebApplication","@id":BASE+"/#calculator","name":CFG["site_name"],"url":page_url,"applicationCategory":"FinanceApplication","operatingSystem":"Any","dateModified":date.today().isoformat(),"author":{"@id":person["@id"]},"publisher":{"@id":org["@id"]},"offers":{"@type":"Offer","price":"0","priceCurrency":"AUD"}}
+  app={"@type":"WebApplication","@id":BASE+"/#calculator","name":CFG["site_name"],"url":page_url,"description":meta["desc"],"inLanguage":"en-AU","applicationCategory":"FinanceApplication","operatingSystem":"Any","dateModified":date.today().isoformat(),"author":{"@id":person["@id"]},"publisher":{"@id":org["@id"]},"offers":{"@type":"Offer","price":"0","priceCurrency":"AUD"}}
   faq_schema={"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}for q,a in faq]}
   home=meta["path"]=="/"
   crumbs=[{"@type":"ListItem","position":1,"name":"Calculator","item":BASE+"/"}]
