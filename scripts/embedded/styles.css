@@ -72,8 +72,8 @@ input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible
   display: inline-flex; background: #0c1424; border: 1px solid var(--border); border-radius: 999px; padding: 3px;
 }
 .seg button {
-  border: 0; background: transparent; color: var(--muted); padding: 8px 14px; border-radius: 999px;
-  cursor: pointer; font-weight: 600; font-size: 13px;
+  border: 0; background: transparent; color: var(--muted); padding: 10px 14px; border-radius: 999px;
+  cursor: pointer; font-weight: 600; font-size: 13px; min-height: 44px;
 }
 .seg button.active { background: var(--accent); color: #06221f; }
 .seg[aria-disabled="true"] { opacity: .45; }
@@ -120,7 +120,7 @@ ul.sources li { margin-bottom: 4px; }
 .gst-hint { margin:-6px 0 12px; }
 .fields-row { margin-top:12px; }
 .check { display:flex; gap:8px; align-items:center; margin-top:14px; color:var(--text); }
-.check input { width:auto; }
+.check input { width:1.15rem; height:1.15rem; }
 #hours-field[hidden], [hidden] { display:none !important; }
 .solved, .take-home { grid-column:1/-1; border-color:rgba(61,214,198,.45); }
 .solved { border-color:rgba(91,140,255,.45); }
