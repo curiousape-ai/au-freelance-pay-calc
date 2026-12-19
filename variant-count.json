@@ -57,8 +57,9 @@
   ],
   "scenario_pages": [
     "/1500-weekly-take-home/",
-    "/2000-weekly-take-home/"
+    "/2000-weekly-take-home/",
+    "/2500-weekly-take-home/"
   ],
-  "variant_pages": 52,
-  "total_urls_in_sitemap": 55
+  "variant_pages": 53,
+  "total_urls_in_sitemap": 56
 }

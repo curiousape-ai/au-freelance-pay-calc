@@ -80,3 +80,4 @@ Fair Work Modern Award pay rates, including Hospitality MA000009 and Restaurant 
 These pages reuse the calculator tax math with a labelled change to days, GST, HELP, financial year or target take-home. They are illustrative scenarios, not market rates.
 - [$1,500 weekly take-home: required contractor day rate](https://au-freelance-pay-calc.netlify.app/1500-weekly-take-home/)
 - [$2,000 weekly take-home: required contractor day rate](https://au-freelance-pay-calc.netlify.app/2000-weekly-take-home/)
+- [$2,500 weekly take-home: required contractor day rate](https://au-freelance-pay-calc.netlify.app/2500-weekly-take-home/)
