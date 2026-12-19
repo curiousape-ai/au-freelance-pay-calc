@@ -30,7 +30,7 @@ def answer(mode,amount,r,fy,days,solved=None,gst=False,help_=False):
     return f"A target take-home of {T.money(amount)} per week needs about {T.fmt_aud(solved)}/day ex GST over {days} billable days{help_bit} in FY{fy}. Estimated annual take-home is {T.fmt_aud(r['takeHome'])}."
   unit="hour" if mode=="hourly" else "day" if mode=="day" else "year"
   gst_bit=" GST inclusive" if gst else ""
-  help_bit=f" HELP/HECS repayment is {T.fmt_aud(r['helpRepayment'])}." if help_ else ""
+  help_bit=f" HELP/HECS repayment is {T.fmt_aud(r['helpRepayment'])}," if help_ else ""
   return f"At {T.money(amount)} per {unit}{gst_bit}, estimated GST-exclusive revenue is {T.fmt_aud(r['annualEx'])} over {days} days. Resident income tax is {T.fmt_aud(r['tax'])}, Medicare is {T.fmt_aud(r['medicare'])},{help_bit} and take-home is about {T.fmt_aud(r['takeHome'])} ({T.fmt_aud(r['weeklyTakeHome'])}/week) in FY{fy}."
 
 def faqs(mode,fy,days):
