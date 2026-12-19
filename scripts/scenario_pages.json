@@ -72,5 +72,16 @@
     "desc": "Illustrative FY2026-27 take-home when an $800 Australian contractor day rate already includes 10% GST.",
     "intro": "Illustrative scenario: $800 per day GST inclusive, over 220 billable days. Taxable income uses the GST-exclusive amount.",
     "related_html": "<p class=\"preset-index-link\">Compare the <a href=\"/800-day-rate/\">$800/day GST-exclusive preset</a>.</p>"
+  },
+  {
+    "mode": "day",
+    "amount": 800,
+    "fy": "2025-26",
+    "path": "/800-day-rate-fy2025-26/",
+    "title": "$800/day contractor take-home FY2025-26 (Australia)",
+    "h1": "$800/day contractor calculator (Australia, FY2025-26)",
+    "desc": "Baked FY2025-26 take-home for an $800 Australian contractor day rate using the 16% resident bracket, GST exclusive, over 220 days.",
+    "intro": "FY2025-26 comparison: $800 per day, GST exclusive, over 220 billable days. The live calculator can still switch years.",
+    "related_html": "<p class=\"preset-index-link\">Compare the default <a href=\"/800-day-rate/\">FY2026-27 $800/day preset</a>.</p>"
   }
 ]

@@ -62,8 +62,9 @@
     "/800-day-rate-180-days/",
     "/800-day-rate-240-days/",
     "/800-day-rate-help/",
-    "/800-day-rate-gst-inclusive/"
+    "/800-day-rate-gst-inclusive/",
+    "/800-day-rate-fy2025-26/"
   ],
-  "variant_pages": 57,
-  "total_urls_in_sitemap": 60
+  "variant_pages": 58,
+  "total_urls_in_sitemap": 61
 }
