@@ -60,8 +60,9 @@
     "/2000-weekly-take-home/",
     "/2500-weekly-take-home/",
     "/800-day-rate-180-days/",
-    "/800-day-rate-240-days/"
+    "/800-day-rate-240-days/",
+    "/800-day-rate-help/"
   ],
-  "variant_pages": 55,
-  "total_urls_in_sitemap": 58
+  "variant_pages": 56,
+  "total_urls_in_sitemap": 59
 }

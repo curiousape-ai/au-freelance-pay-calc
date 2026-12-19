@@ -83,3 +83,4 @@ These pages reuse the calculator tax math with a labelled change to days, GST, H
 - [$2,500 weekly take-home: required contractor day rate](https://au-freelance-pay-calc.netlify.app/2500-weekly-take-home/)
 - [$800/day over 180 billable days](https://au-freelance-pay-calc.netlify.app/800-day-rate-180-days/)
 - [$800/day over 240 billable days](https://au-freelance-pay-calc.netlify.app/800-day-rate-240-days/)
+- [$800/day contractor take-home with HELP/HECS](https://au-freelance-pay-calc.netlify.app/800-day-rate-help/)
