@@ -39,5 +39,16 @@
     "desc": "Illustrative FY2026-27 take-home for an $800 Australian contractor day rate over 180 billable days, GST exclusive.",
     "intro": "Illustrative scenario: $800 per day, GST exclusive, over 180 billable days. Use this when leave or downtime cuts the default 220-day year.",
     "related_html": "<p class=\"preset-index-link\">Compare the default <a href=\"/800-day-rate/\">$800/day over 220 days</a>.</p>"
+  },
+  {
+    "mode": "day",
+    "amount": 800,
+    "days": 240,
+    "path": "/800-day-rate-240-days/",
+    "title": "$800/day over 240 billable days — FY2026-27 take-home (Australia)",
+    "h1": "$800/day over 240 billable days",
+    "desc": "Illustrative FY2026-27 take-home for an $800 Australian contractor day rate over 240 billable days, GST exclusive.",
+    "intro": "Illustrative scenario: $800 per day, GST exclusive, over 240 billable days. Use this for a heavier billing year than the 220-day default.",
+    "related_html": "<p class=\"preset-index-link\">Compare <a href=\"/800-day-rate-180-days/\">180 days</a> or the default <a href=\"/800-day-rate/\">220 days</a>.</p>"
   }
 ]
