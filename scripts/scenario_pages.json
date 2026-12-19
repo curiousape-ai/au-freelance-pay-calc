@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "mode": "target",
+    "amount": 1500,
+    "path": "/1500-weekly-take-home/",
+    "title": "$1,500 weekly take-home — required contractor day rate FY2026-27 (Australia)",
+    "h1": "$1,500 weekly take-home: required contractor day rate",
+    "desc": "Solve the GST-exclusive Australian contractor day rate needed for about $1,500 weekly take-home in FY2026-27 over 220 billable days.",
+    "intro": "Illustrative target scenario: $1,500 weekly take-home, GST exclusive, 220 billable days. This is calculator math, not a market rate.",
+    "related_html": "<p class=\"preset-index-link\">Open the <a href=\"/?mode=target&amp;amount=1500\">full calculator in target mode</a> or compare the <a href=\"/800-day-rate/\">$800/day preset</a>.</p>"
+  }
+]

@@ -55,7 +55,9 @@
     190,
     200
   ],
-  "scenario_pages": [],
-  "variant_pages": 50,
-  "total_urls_in_sitemap": 53
+  "scenario_pages": [
+    "/1500-weekly-take-home/"
+  ],
+  "variant_pages": 51,
+  "total_urls_in_sitemap": 54
 }
