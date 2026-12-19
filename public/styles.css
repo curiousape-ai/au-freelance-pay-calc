@@ -17,6 +17,9 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
 body {
   margin: 0;
   background: radial-gradient(1200px 600px at 10% -10%, #1a2a4a 0%, transparent 50%),
@@ -139,6 +142,12 @@ table.baked {
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
   margin-top: 12px;
+}
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 719px) {
+  table.baked { min-width: 28rem; }
+  .seg { max-width: 100%; }
+  .mode-seg { width: 100%; }
 }
 table.baked caption {
   text-align: left;
