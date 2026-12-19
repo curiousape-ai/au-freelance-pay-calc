@@ -37,6 +37,9 @@ a:hover { text-decoration: underline; }
 }
 .skip-link:focus { top: 12px; }
 .wrap { max-width: 980px; margin: 0 auto; padding: 24px 18px 64px; }
+.breadcrumbs { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.breadcrumbs li:not(:last-child)::after { content: "/"; margin-left: 6px; color: var(--muted); }
 header.hero {
   display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end;
   justify-content: space-between; margin-bottom: 22px;
