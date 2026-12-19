@@ -14,7 +14,12 @@ def answer(mode,amount,r):
   return f"At {T.money(amount)} per {unit}, estimated GST-exclusive revenue is {T.fmt_aud(r['annualEx'])}. Resident income tax is {T.fmt_aud(r['tax'])}, Medicare is {T.fmt_aud(r['medicare'])}, and take-home is about {T.fmt_aud(r['takeHome'])} ({T.fmt_aud(r['weeklyTakeHome'])}/week) in FY{FY}."
 
 def faqs(mode,amount,r):
-  return [("Which financial year does this use?",f"Baked figures use FY{FY}. Use the financial-year switch to compare FY2025-26."),("How is take-home calculated?",f"GST-exclusive revenue minus deductions, resident income tax, Medicare and an optional HELP repayment. The default is {DAYS} billable days."),("Does this include super?","For contractors, 12% is shown as a voluntary set-aside. For employees, 12% employer super is shown on top of salary."),("Is this tax advice?","No. It is an estimate for planning. Confirm your circumstances with the ATO or a registered tax agent.")]
+  items=[("Which financial year does this use?",f"Baked figures use FY{FY}. Use the financial-year switch to compare FY2025-26."),("How is take-home calculated?",f"GST-exclusive revenue minus deductions, resident income tax, Medicare and an optional HELP repayment. The default is {DAYS} billable days."),("Does this include super?","For contractors, 12% is shown as a voluntary set-aside. For employees, 12% employer super is shown on top of salary."),("Is this tax advice?","No. It is an estimate for planning. Confirm your circumstances with the ATO or a registered tax agent.")]
+  if mode!="employee":
+    items.insert(2,("How is GST handled?","Taxable income uses GST-exclusive revenue. GST collected is treated as money remitted through BAS, not as take-home pay. Under $75,000 turnover, GST registration is optional."))
+  items.insert(3,("How do HELP/HECS repayments work?",f"Tick the HELP/HECS box to subtract the FY{FY} marginal repayment. FY2025-26 starts at $67,000; FY2026-27 starts at $69,528. Repayment income here is taxable income only."))
+  items.insert(4,("Why 220 billable days?","220 days is a planning default: about 260 weekdays minus leave, public holidays, sick days and non-billable time. Change the days field to match your workload."))
+  return items
 
 def neighbours(mode,amount):
   if mode=="day": items,path,label=T.PRESET_DAY_RATES,"/{v}-day-rate/",lambda v:f"{T.money(v)}/day"
