@@ -41,6 +41,7 @@ def main():
   for k,v in repl.items():out=out.replace(k,v)
   gst_value="inc" if meta.get("gst_inclusive") else "ex"
   fy_value=meta.get("fy") or FY
+  if mode=="hourly": out=out.replace('<div id="hours-field" hidden>','<div id="hours-field">',1)
   out=out.replace(f'data-mode="{mode}" aria-pressed="false"', f'data-mode="{mode}" aria-pressed="true"', 1)
   out=out.replace(f'data-gst="{gst_value}" aria-pressed="false"', f'data-gst="{gst_value}" aria-pressed="true"', 1)
   out=out.replace(f'data-fy="{fy_value}" aria-pressed="false"', f'data-fy="{fy_value}" aria-pressed="true"', 1)
