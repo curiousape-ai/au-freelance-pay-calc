@@ -76,6 +76,28 @@ class GeneratedSiteTests(unittest.TestCase):
         self.assertIn(cfg["base_url"], text)
         self.assertIn('"default_fy": "2026-27"', text)
 
+    def test_compare_scenario_pages_bake_breakeven_and_schema(self):
+        salary_page = PUBLIC / "120000-salary-vs-contractor" / "index.html"
+        day_page = PUBLIC / "800-day-rate-vs-payg" / "index.html"
+        salary_html = salary_page.read_text(encoding="utf-8")
+        day_html = day_page.read_text(encoding="utf-8")
+        be = T.solve_breakeven_contractor_day_rate(120000, 220, 0, "2026-27")
+        self.assertIn(T.fmt_aud2(be), salary_html)
+        self.assertIn("$0", salary_html)
+        self.assertNotIn("$-0", salary_html)
+        self.assertIn("Contractor vs PAYG", salary_html)
+        self.assertIn("FAQPage", salary_html)
+        self.assertIn("WebApplication", salary_html)
+        self.assertIn("BreadcrumbList", salary_html)
+        self.assertIn('data-preset-mode="compare"', salary_html)
+        equiv = T.solve_payg_salary_for_contractor(800, 220, 0, "2026-27")
+        self.assertIn(T.fmt_aud(equiv), day_html)
+        presets = (PUBLIC / "presets" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("/120000-salary-vs-contractor/", presets)
+        self.assertIn("/800-day-rate-vs-payg/", presets)
+        self.assertIn("/1000-day-rate-vs-payg/", presets)
+        self.assertIn("/200000-salary-vs-contractor/", presets)
+
 
 if __name__ == "__main__":
     unittest.main()

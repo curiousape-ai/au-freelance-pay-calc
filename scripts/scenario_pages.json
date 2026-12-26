@@ -83,5 +83,77 @@
     "desc": "Baked FY2025-26 take-home for an $800 Australian contractor day rate using the 16% resident bracket, GST exclusive, over 220 days.",
     "intro": "FY2025-26 comparison: $800 per day, GST exclusive, over 220 billable days. The live calculator can still switch years.",
     "related_html": "<p class=\"preset-index-link\">Compare the default <a href=\"/800-day-rate/\">FY2026-27 $800/day preset</a>.</p>"
+  },
+  {
+    "mode": "compare",
+    "amount": 120000,
+    "salary": 120000,
+    "compare_from": "salary",
+    "path": "/120000-salary-vs-contractor/",
+    "title": "$120,000 PAYG salary vs contractor day rate — FY2026-27 break-even (Australia)",
+    "h1": "$120,000 PAYG salary vs contractor break-even day rate",
+    "desc": "Compare a $120,000 Australian PAYG base salary with the contractor day rate needed to match take-home plus 12% super in FY2026-27 over 220 billable days.",
+    "intro": "Illustrative break-even scenario: $120,000 PAYG base salary versus an ABN contractor day rate. Billable days default to 220 to allow for unpaid leave, public holidays and sick days.",
+    "related_html": "<p class=\"preset-index-link\">Compare <a href=\"/150000-salary-vs-contractor/\">$150,000</a>, <a href=\"/800-day-rate-vs-payg/\">$800/day vs PAYG</a>, or the <a href=\"/120000-salary-after-tax/\">$120,000 salary preset</a>. Open the <a href=\"/?mode=compare&amp;salary=120000&amp;compareFrom=salary\">full comparison calculator</a>.</p>"
+  },
+  {
+    "mode": "compare",
+    "amount": 150000,
+    "salary": 150000,
+    "compare_from": "salary",
+    "path": "/150000-salary-vs-contractor/",
+    "title": "$150,000 PAYG salary vs contractor day rate — FY2026-27 break-even (Australia)",
+    "h1": "$150,000 PAYG salary vs contractor break-even day rate",
+    "desc": "Compare a $150,000 Australian PAYG base salary with the contractor day rate needed to match take-home plus 12% super in FY2026-27 over 220 billable days.",
+    "intro": "Illustrative break-even scenario: $150,000 PAYG base salary versus an ABN contractor day rate over 220 billable days.",
+    "related_html": "<p class=\"preset-index-link\">Compare <a href=\"/120000-salary-vs-contractor/\">$120,000</a>, <a href=\"/180000-salary-vs-contractor/\">$180,000</a>, or <a href=\"/1000-day-rate-vs-payg/\">$1,000/day vs PAYG</a>.</p>"
+  },
+  {
+    "mode": "compare",
+    "amount": 180000,
+    "salary": 180000,
+    "compare_from": "salary",
+    "path": "/180000-salary-vs-contractor/",
+    "title": "$180,000 PAYG salary vs contractor day rate — FY2026-27 break-even (Australia)",
+    "h1": "$180,000 PAYG salary vs contractor break-even day rate",
+    "desc": "Compare a $180,000 Australian PAYG base salary with the contractor day rate needed to match take-home plus 12% super in FY2026-27 over 220 billable days.",
+    "intro": "Illustrative break-even scenario: $180,000 PAYG base salary versus an ABN contractor day rate over 220 billable days.",
+    "related_html": "<p class=\"preset-index-link\">Compare <a href=\"/150000-salary-vs-contractor/\">$150,000</a>, <a href=\"/200000-salary-vs-contractor/\">$200,000</a>, or the <a href=\"/180000-salary-after-tax/\">$180,000 salary preset</a>.</p>"
+  },
+  {
+    "mode": "compare",
+    "amount": 200000,
+    "salary": 200000,
+    "compare_from": "salary",
+    "path": "/200000-salary-vs-contractor/",
+    "title": "$200,000 PAYG salary vs contractor day rate — FY2026-27 break-even (Australia)",
+    "h1": "$200,000 PAYG salary vs contractor break-even day rate",
+    "desc": "Compare a $200,000 Australian PAYG base salary with the contractor day rate needed to match take-home plus 12% super in FY2026-27 over 220 billable days.",
+    "intro": "Illustrative break-even scenario: $200,000 PAYG base salary versus an ABN contractor day rate over 220 billable days.",
+    "related_html": "<p class=\"preset-index-link\">Compare <a href=\"/180000-salary-vs-contractor/\">$180,000</a> or the <a href=\"/200000-salary-after-tax/\">$200,000 salary preset</a>.</p>"
+  },
+  {
+    "mode": "compare",
+    "amount": 800,
+    "rate": 800,
+    "compare_from": "day",
+    "path": "/800-day-rate-vs-payg/",
+    "title": "$800/day contractor vs equivalent PAYG salary — FY2026-27 break-even (Australia)",
+    "h1": "$800/day contractor vs equivalent PAYG salary",
+    "desc": "See the PAYG base salary that matches an $800 Australian contractor day rate after tax, Medicare and a 12% super set-aside in FY2026-27 over 220 billable days.",
+    "intro": "Illustrative comparison: $800 per day GST exclusive over 220 billable days, matched to an equivalent PAYG base salary including 12% employer super.",
+    "related_html": "<p class=\"preset-index-link\">Compare <a href=\"/1000-day-rate-vs-payg/\">$1,000/day vs PAYG</a>, <a href=\"/120000-salary-vs-contractor/\">$120,000 salary vs contractor</a>, or the <a href=\"/800-day-rate/\">$800/day preset</a>.</p>"
+  },
+  {
+    "mode": "compare",
+    "amount": 1000,
+    "rate": 1000,
+    "compare_from": "day",
+    "path": "/1000-day-rate-vs-payg/",
+    "title": "$1,000/day contractor vs equivalent PAYG salary — FY2026-27 break-even (Australia)",
+    "h1": "$1,000/day contractor vs equivalent PAYG salary",
+    "desc": "See the PAYG base salary that matches a $1,000 Australian contractor day rate after tax, Medicare and a 12% super set-aside in FY2026-27 over 220 billable days.",
+    "intro": "Illustrative comparison: $1,000 per day GST exclusive over 220 billable days, matched to an equivalent PAYG base salary including 12% employer super.",
+    "related_html": "<p class=\"preset-index-link\">Compare <a href=\"/800-day-rate-vs-payg/\">$800/day vs PAYG</a>, <a href=\"/150000-salary-vs-contractor/\">$150,000 salary vs contractor</a>, or the <a href=\"/1000-day-rate/\">$1,000/day preset</a>.</p>"
   }
 ]

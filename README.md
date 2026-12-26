@@ -1,16 +1,18 @@
 # AU Freelancer Money Calculator
 
-Day-rate, hourly-rate, employee salary and target take-home calculator for Australia. The default is FY2026–27, with FY2025–26 selectable.
+Day-rate, hourly-rate, employee salary, target take-home and contractor vs PAYG comparison calculator for Australia. The default is FY2026–27, with FY2025–26 selectable.
 
 Live: **https://au-freelance-pay-calc.netlify.app/**
 
 ## Included
 
-- Day rate, annual contractor revenue, target weekly take-home, employee salary and hourly modes.
+- Day rate, annual contractor revenue, target weekly take-home, employee salary, hourly and contractor vs PAYG comparison modes.
 - FY2026–27 / FY2025–26 URL and local-storage state.
 - GST inclusive/exclusive calculations, 220 default billable days and configurable hours per day.
 - Deductions, Medicare, optional HELP/HECS, contractor super set-aside and employee super on top.
-- 23 day-rate, 12 employee-salary and 16 hourly-rate preset pages, plus labelled scenario slices for weekly take-home targets, billable days, HELP, GST-inclusive rates and FY2025-26.
+- Side-by-side contractor vs PAYG comparison with a break-even day rate that matches take-home plus 12% super after unpaid leave, business expenses, tax, Medicare and optional HELP. PAYG can be entered as base salary or a package including 12% super.
+- Copy-breakdown plain text and print-ready output for quotes and negotiations.
+- 23 day-rate, 12 employee-salary and 16 hourly-rate preset pages, plus labelled scenario slices for weekly take-home targets, billable days, HELP, GST-inclusive rates, FY2025-26 and contractor vs PAYG break-even benchmarks.
 - Preset index, methodology, custom 404, unique titles, breadcrumbs, and WebApplication / FAQPage / BreadcrumbList schema.
 - Netlify Forms tips-list capture and Plausible events: `calc_change`, `mode_change`, `print`, `lead_submit`.
 
