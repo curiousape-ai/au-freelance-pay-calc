@@ -40,6 +40,17 @@ class BillableDayTests(unittest.TestCase):
         self.assertEqual(r["tax"], 0.0)
         self.assertAlmostEqual(r["takeHome"], 800.0)
 
+    def test_negative_billable_days_clamp_to_one(self):
+        clamped = T.calculate("day", 800, -10, False, 0, FY)
+        one = T.calculate("day", 800, 1, False, 0, FY)
+        self.assertEqual(clamped["days"], 1.0)
+        self.assertAlmostEqual(clamped["annualEx"], one["annualEx"])
+        self.assertAlmostEqual(clamped["takeHome"], one["takeHome"])
+        self.assertGreater(clamped["annualEx"], 0.0)
+        cmp = T.compare_payg_contractor(120000, 800, -10, 0, FY)
+        self.assertEqual(cmp["days"], 1.0)
+        self.assertGreaterEqual(cmp["contractor"]["annualEx"], 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()

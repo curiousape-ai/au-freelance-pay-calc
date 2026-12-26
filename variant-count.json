@@ -64,8 +64,14 @@
     "/800-day-rate-240-days/",
     "/800-day-rate-help/",
     "/800-day-rate-gst-inclusive/",
-    "/800-day-rate-fy2025-26/"
+    "/800-day-rate-fy2025-26/",
+    "/120000-salary-vs-contractor/",
+    "/150000-salary-vs-contractor/",
+    "/180000-salary-vs-contractor/",
+    "/200000-salary-vs-contractor/",
+    "/800-day-rate-vs-payg/",
+    "/1000-day-rate-vs-payg/"
   ],
-  "variant_pages": 59,
-  "total_urls_in_sitemap": 62
+  "variant_pages": 65,
+  "total_urls_in_sitemap": 68
 }

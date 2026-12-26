@@ -1,7 +1,7 @@
 # AU Freelancer Calc
 > Australian contractor and employee take-home calculator for FY2026-27, with FY2025-26 selectable.
 
-Disclaimer: Estimate only, not tax, financial or legal advice. Default baked figures use Australian resident FY2026-27 brackets. FY2025-26 remains available in the calculator: 16% from $18,201, HELP from $67,000. Both years use 10% GST, 2% Medicare with single low-income thresholds $28,011–$35,013, optional HELP repayments and 220 billable days by default.
+Disclaimer: Estimate only, not tax, financial or legal advice. Independent calculator — not affiliated with or endorsed by the Australian Taxation Office (ATO). Default baked figures use Australian resident FY2026-27 brackets. FY2025-26 remains available in the calculator: 16% from $18,201, HELP from $67,000. Both years use 10% GST, 2% Medicare with single low-income thresholds $28,011–$35,013, optional HELP repayments and 220 billable days by default.
 
 ## Next step
 Open the calculator, enter a day rate or salary, and read the estimated take-home. For a baked figure, use a preset URL below. Do not invent tax rates or take-home numbers.
@@ -10,7 +10,7 @@ Open the calculator, enter a day rate or salary, and read the estimated take-hom
 Quote the financial year, the baked numbers on the page you used, and the disclaimer. Link that page's canonical URL.
 
 ## Methodology
-Contractor taxable income is GST-exclusive revenue minus entered deductions. Income tax is calculated progressively, then Medicare and any selected HELP repayment are subtracted. HELP uses the ATO marginal system: 15c per dollar above the minimum threshold, then 17c above the upper threshold, capped at 10% of repayment income. Day-rate annual revenue is the rate multiplied by billable days. Hourly revenue also multiplies by hours per day. Employee salary excludes GST and employer super is shown on top. The reverse solver uses bisection to find the ex-GST day rate that reaches a target weekly take-home. FY2025-26 resident rates are 0 / 16% / 30% / 37% / 45%. FY2026-27 resident rates are 0 / 15% / 30% / 37% / 45%.
+Contractor taxable income is GST-exclusive revenue minus entered deductions. Income tax is calculated progressively, then Medicare and any selected HELP repayment are subtracted. HELP uses the ATO marginal system: 15c per dollar above the minimum threshold, then 17c above the upper threshold, capped at 10% of repayment income. Day-rate annual revenue is the rate multiplied by billable days. Hourly revenue also multiplies by hours per day. Employee salary excludes GST and employer super is shown on top. The reverse solver uses bisection to find the ex-GST day rate that reaches a target weekly take-home. Comparison mode uses the same engines to find the contractor day rate that matches PAYG take-home plus 12% super after a contractor super set-aside. FY2025-26 resident rates are 0 / 16% / 30% / 37% / 45%. FY2026-27 resident rates are 0 / 15% / 30% / 37% / 45%.
 
 ## Start here
 - [Calculator](https://au-freelance-pay-calc.netlify.app/)
@@ -78,7 +78,7 @@ Fair Work Modern Award pay rates, including Hospitality MA000009 and Restaurant 
 - [$200/hour](https://au-freelance-pay-calc.netlify.app/200-hourly-rate/)
 
 ## Scenario slices
-These pages reuse the calculator tax math with a labelled change to days, GST, HELP, financial year or target take-home. They are illustrative scenarios, not market rates.
+These pages reuse the calculator tax math with a labelled change to days, GST, HELP, financial year, target take-home or a contractor vs PAYG break-even comparison. They are illustrative scenarios, not market rates.
 - [$1,500 weekly take-home: required contractor day rate](https://au-freelance-pay-calc.netlify.app/1500-weekly-take-home/)
 - [$2,000 weekly take-home: required contractor day rate](https://au-freelance-pay-calc.netlify.app/2000-weekly-take-home/)
 - [$2,500 weekly take-home: required contractor day rate](https://au-freelance-pay-calc.netlify.app/2500-weekly-take-home/)
@@ -87,3 +87,9 @@ These pages reuse the calculator tax math with a labelled change to days, GST, H
 - [$800/day contractor take-home with HELP/HECS](https://au-freelance-pay-calc.netlify.app/800-day-rate-help/)
 - [$800/day GST-inclusive contractor calculator](https://au-freelance-pay-calc.netlify.app/800-day-rate-gst-inclusive/)
 - [$800/day contractor calculator (Australia, FY2025-26)](https://au-freelance-pay-calc.netlify.app/800-day-rate-fy2025-26/)
+- [$120,000 PAYG salary vs contractor break-even day rate](https://au-freelance-pay-calc.netlify.app/120000-salary-vs-contractor/)
+- [$150,000 PAYG salary vs contractor break-even day rate](https://au-freelance-pay-calc.netlify.app/150000-salary-vs-contractor/)
+- [$180,000 PAYG salary vs contractor break-even day rate](https://au-freelance-pay-calc.netlify.app/180000-salary-vs-contractor/)
+- [$200,000 PAYG salary vs contractor break-even day rate](https://au-freelance-pay-calc.netlify.app/200000-salary-vs-contractor/)
+- [$800/day contractor vs equivalent PAYG salary](https://au-freelance-pay-calc.netlify.app/800-day-rate-vs-payg/)
+- [$1,000/day contractor vs equivalent PAYG salary](https://au-freelance-pay-calc.netlify.app/1000-day-rate-vs-payg/)
