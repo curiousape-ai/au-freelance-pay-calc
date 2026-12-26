@@ -14,6 +14,28 @@
   }
   function solveDayRateForWeeklyTakeHome(target,days,deductions,fy,hasHelp){target=Math.max(0,Number(target)||0);if(!target)return 0;let lo=0,hi=20000;for(let i=0;i<80;i++){const mid=(lo+hi)/2,v=calculate({mode:'day',amount:mid,days,gstInclusive:false,deductions,fy,hasHelp}).weeklyTakeHome;if(v<target)lo=mid;else hi=mid}return(lo+hi)/2}
   function solveContractorDayRateForEmployeeSalary(salary,days,deductions,fy,hasHelp){const take=calculate({mode:'employee',amount:salary,days,deductions,fy,hasHelp}).takeHome;return solveDayRateForWeeklyTakeHome(take/52,days,0,fy,hasHelp)}
+  function employeeBaseSalary(amount,salaryIncludesSuper){amount=Math.max(0,Number(amount)||0);return salaryIncludesSuper?amount/(1+CFG.sg_rate):amount}
+  function paygTotalBenefit(employee){return employee.takeHome+employee.employerSuper}
+  function contractorDayRateEx(amount,contractorMode,gstInclusive,hoursPerDay){const hours=Number(hoursPerDay)||CFG.default_hours_per_day;let entered=Math.max(0,Number(amount)||0);if(contractorMode==='hourly')entered*=hours;return gstInclusive?entered/(1+CFG.gst_rate):entered}
+  function contractorNetAfterSuper(dayRate,days,deductions,fy,hasHelp){return calculate({mode:'day',amount:dayRate,days,gstInclusive:false,deductions,fy,hasHelp}).takeHomeAfterSuper}
+  function solveBreakevenContractorDayRate(salary,days,deductions,fy,hasHelp,salaryIncludesSuper,employeeDeductions){
+    fy=fy||CFG.default_fy;days=Number(days)||CFG.default_days;const base=employeeBaseSalary(salary,!!salaryIncludesSuper),target=paygTotalBenefit(calculate({mode:'employee',amount:base,days,deductions:employeeDeductions||0,fy,hasHelp}));
+    if(target<=0)return 0;let lo=0,hi=20000;while(contractorNetAfterSuper(hi,days,deductions,fy,hasHelp)<target&&hi<1e7)hi*=2;
+    for(let i=0;i<80;i++){const mid=(lo+hi)/2;if(contractorNetAfterSuper(mid,days,deductions,fy,hasHelp)<target)lo=mid;else hi=mid}return(lo+hi)/2
+  }
+  function solvePaygSalaryForContractor(contractorAmount,days,deductions,fy,hasHelp,gstInclusive,hoursPerDay,contractorMode,salaryIncludesSuper,employeeDeductions){
+    fy=fy||CFG.default_fy;days=Number(days)||CFG.default_days;const dayEx=contractorDayRateEx(contractorAmount,contractorMode,!!gstInclusive,hoursPerDay),target=contractorNetAfterSuper(dayEx,days,deductions,fy,hasHelp);
+    if(target<=0)return 0;let lo=0,hi=20000;const benefit=salary=>paygTotalBenefit(calculate({mode:'employee',amount:employeeBaseSalary(salary,!!salaryIncludesSuper),days,deductions:employeeDeductions||0,fy,hasHelp}));
+    while(benefit(hi)<target&&hi<1e7)hi*=2;for(let i=0;i<80;i++){const mid=(lo+hi)/2;if(benefit(mid)<target)lo=mid;else hi=mid}return(lo+hi)/2
+  }
+  function comparePaygContractor({salary,contractorAmount,days,deductions,fy,hasHelp,salaryIncludesSuper,gstInclusive,hoursPerDay,contractorMode,employeeDeductions,useBreakevenRate}){
+    fy=fy||CFG.default_fy;days=Number(days)||CFG.default_days;hoursPerDay=Number(hoursPerDay)||CFG.default_hours_per_day;deductions=Math.max(0,Number(deductions)||0);employeeDeductions=Math.max(0,Number(employeeDeductions)||0);
+    const base=employeeBaseSalary(salary,!!salaryIncludesSuper),employee=calculate({mode:'employee',amount:base,days,deductions:employeeDeductions,fy,hasHelp}),breakevenDayEx=solveBreakevenContractorDayRate(salary,days,deductions,fy,hasHelp,!!salaryIncludesSuper,employeeDeductions),breakevenDayInc=breakevenDayEx*(1+CFG.gst_rate);
+    const contractor=(useBreakevenRate||contractorAmount===null||contractorAmount===undefined||contractorAmount==='')?calculate({mode:'day',amount:breakevenDayEx,days,gstInclusive:false,deductions,fy,hasHelp}):calculate({mode:contractorMode==='hourly'?'hourly':'day',amount:contractorAmount,days,gstInclusive:!!gstInclusive,deductions,fy,hasHelp,hoursPerDay});
+    const paygBenefit=paygTotalBenefit(employee),contractorNet=contractor.takeHomeAfterSuper;
+    const netDifference=Math.abs(contractorNet-paygBenefit)<0.5?0:contractorNet-paygBenefit;
+    return{fy,days,hoursPerDay,salaryIncludesSuper:!!salaryIncludesSuper,enteredSalary:Math.max(0,Number(salary)||0),baseSalary:base,employee,contractor,breakevenDayEx,breakevenDayInc,breakevenHourlyEx:hoursPerDay?breakevenDayEx/hoursPerDay:0,paygBenefit,contractorNet,netDifference,paygTakeHomeMonthly:employee.takeHome/12,contractorTakeHomeMonthly:contractor.takeHome/12,paygBenefitMonthly:paygBenefit/12,contractorNetMonthly:contractorNet/12,paygTakeHomeWeekly:employee.takeHome/52,contractorTakeHomeWeekly:contractor.takeHome/52,paygBenefitWeekly:paygBenefit/52,contractorNetWeekly:contractorNet/52,hasHelp:!!hasHelp,gstInclusive:!!gstInclusive,contractorMode:contractorMode||'day',deductions,employeeDeductions}
+  }
   const fmtAUD=n=>new Intl.NumberFormat('en-AU',{style:'currency',currency:'AUD',maximumFractionDigits:0}).format(n||0),fmtAUD2=n=>new Intl.NumberFormat('en-AU',{style:'currency',currency:'AUD',minimumFractionDigits:2,maximumFractionDigits:2}).format(n||0),fmtPct=n=>(n*100).toFixed(1)+'%';
-  global.AUCalc={calculate,solveDayRateForWeeklyTakeHome,solveContractorDayRateForEmployeeSalary,incomeTax,medicareLevy,helpRepayment,fmtAUD,fmtAUD2,fmtPct};
+  global.AUCalc={calculate,solveDayRateForWeeklyTakeHome,solveContractorDayRateForEmployeeSalary,employeeBaseSalary,paygTotalBenefit,contractorDayRateEx,solveBreakevenContractorDayRate,solvePaygSalaryForContractor,comparePaygContractor,incomeTax,medicareLevy,helpRepayment,fmtAUD,fmtAUD2,fmtPct};
 })(window);

@@ -80,6 +80,100 @@ def solve_contractor_day_rate_for_employee_salary(salary, days=None, deductions=
     take=calculate("employee",salary,days,False,deductions,fy,has_help)["takeHome"]
     return solve_day_rate_for_weekly_take_home(take/52,days,0,fy,has_help)
 
+def employee_base_salary(amount, salary_includes_super=False):
+    amount=max(0.0,float(amount or 0))
+    if salary_includes_super:
+        return amount/(1.0+CONFIG["sg_rate"])
+    return amount
+
+def payg_total_benefit(employee):
+    return employee["takeHome"]+employee["employerSuper"]
+
+def contractor_day_rate_ex(amount, contractor_mode="day", gst_inclusive=False, hours_per_day=None):
+    hours=float(hours_per_day or CONFIG["default_hours_per_day"])
+    entered=max(0.0,float(amount or 0))
+    if contractor_mode=="hourly":
+        entered*=hours
+    if gst_inclusive:
+        return entered/(1.0+CONFIG["gst_rate"])
+    return entered
+
+def _contractor_net_after_super(day_rate, days, deductions, fy, has_help):
+    return calculate("day",day_rate,days,False,deductions,fy,has_help)["takeHomeAfterSuper"]
+
+def solve_breakeven_contractor_day_rate(salary, days=None, deductions=0, fy=None, has_help=False, salary_includes_super=False, employee_deductions=0):
+    fy=fy or CONFIG["default_fy"]
+    days=float(days or CONFIG["default_days"])
+    base=employee_base_salary(salary,salary_includes_super)
+    target=payg_total_benefit(calculate("employee",base,days,False,employee_deductions,fy,has_help))
+    if target<=0:
+        return 0.0
+    lo,hi=0.0,20000.0
+    while _contractor_net_after_super(hi,days,deductions,fy,has_help)<target and hi<1e7:
+        hi*=2
+    for _ in range(80):
+        mid=(lo+hi)/2
+        if _contractor_net_after_super(mid,days,deductions,fy,has_help)<target:
+            lo=mid
+        else:
+            hi=mid
+    return (lo+hi)/2
+
+def solve_payg_salary_for_contractor(contractor_amount, days=None, deductions=0, fy=None, has_help=False, gst_inclusive=False, hours_per_day=None, contractor_mode="day", salary_includes_super=False, employee_deductions=0):
+    fy=fy or CONFIG["default_fy"]
+    days=float(days or CONFIG["default_days"])
+    day_ex=contractor_day_rate_ex(contractor_amount,contractor_mode,gst_inclusive,hours_per_day)
+    target=_contractor_net_after_super(day_ex,days,deductions,fy,has_help)
+    if target<=0:
+        return 0.0
+    lo,hi=0.0,20000.0
+    def benefit(salary):
+        base=employee_base_salary(salary,salary_includes_super)
+        return payg_total_benefit(calculate("employee",base,days,False,employee_deductions,fy,has_help))
+    while benefit(hi)<target and hi<1e7:
+        hi*=2
+    for _ in range(80):
+        mid=(lo+hi)/2
+        if benefit(mid)<target:
+            lo=mid
+        else:
+            hi=mid
+    return (lo+hi)/2
+
+def compare_payg_contractor(salary, contractor_amount=None, days=None, deductions=0, fy=None, has_help=False, salary_includes_super=False, gst_inclusive=False, hours_per_day=None, contractor_mode="day", employee_deductions=0, use_breakeven_rate=False):
+    fy=fy or CONFIG["default_fy"]
+    days=float(days or CONFIG["default_days"])
+    hours=float(hours_per_day or CONFIG["default_hours_per_day"])
+    deductions=max(0.0,float(deductions or 0))
+    employee_deductions=max(0.0,float(employee_deductions or 0))
+    base=employee_base_salary(salary,salary_includes_super)
+    employee=calculate("employee",base,days,False,employee_deductions,fy,has_help)
+    breakeven_ex=solve_breakeven_contractor_day_rate(salary,days,deductions,fy,has_help,salary_includes_super,employee_deductions)
+    breakeven_inc=breakeven_ex*(1.0+CONFIG["gst_rate"])
+    if use_breakeven_rate or contractor_amount in (None,""):
+        day_ex=breakeven_ex
+        contractor=calculate("day",day_ex,days,False,deductions,fy,has_help)
+    else:
+        mode="hourly" if contractor_mode=="hourly" else "day"
+        contractor=calculate(mode,contractor_amount,days,gst_inclusive,deductions,fy,has_help,hours)
+    payg_benefit=payg_total_benefit(employee)
+    contractor_net=contractor["takeHomeAfterSuper"]
+    return {
+        "fy":fy,"days":days,"hoursPerDay":hours,"salaryIncludesSuper":bool(salary_includes_super),
+        "enteredSalary":max(0.0,float(salary or 0)),"baseSalary":base,
+        "employee":employee,"contractor":contractor,
+        "breakevenDayEx":breakeven_ex,"breakevenDayInc":breakeven_inc,
+        "breakevenHourlyEx":breakeven_ex/hours if hours else 0.0,
+        "paygBenefit":payg_benefit,"contractorNet":contractor_net,
+        "netDifference":0.0 if abs(contractor_net-payg_benefit)<0.5 else contractor_net-payg_benefit,
+        "paygTakeHomeMonthly":employee["takeHome"]/12.0,"contractorTakeHomeMonthly":contractor["takeHome"]/12.0,
+        "paygBenefitMonthly":payg_benefit/12.0,"contractorNetMonthly":contractor_net/12.0,
+        "paygTakeHomeWeekly":employee["takeHome"]/52.0,"contractorTakeHomeWeekly":contractor["takeHome"]/52.0,
+        "paygBenefitWeekly":payg_benefit/52.0,"contractorNetWeekly":contractor_net/52.0,
+        "hasHelp":bool(has_help),"gstInclusive":bool(gst_inclusive),"contractorMode":contractor_mode,
+        "deductions":deductions,"employeeDeductions":employee_deductions,
+    }
+
 def money(n): return f"${n:,.0f}"
 def fmt_aud(n): return f"${n:,.0f}"
 def fmt_aud2(n): return f"${n:,.2f}"
