@@ -34,8 +34,12 @@ def help_repayment(income, fy=None):
         marginal = lower_band + (income - hc["upper_threshold"]) * hc["upper_rate"]
     return min(marginal, income * hc["cap_rate"])
 
+def clamp_billable_days(days=None):
+    days=float(days or CONFIG["default_days"])
+    return max(1.0, days)
+
 def calculate(mode, amount, days=None, gst_inclusive=False, deductions=0, fy=None, has_help=False, hours_per_day=None):
-    fy, days = fy or CONFIG["default_fy"], float(days or CONFIG["default_days"])
+    fy, days = fy or CONFIG["default_fy"], clamp_billable_days(days)
     hours_per_day = float(hours_per_day or CONFIG["default_hours_per_day"])
     amount, deductions = max(0.0,float(amount or 0)), max(0.0,float(deductions or 0))
     employee = mode == "employee"
@@ -103,7 +107,7 @@ def _contractor_net_after_super(day_rate, days, deductions, fy, has_help):
 
 def solve_breakeven_contractor_day_rate(salary, days=None, deductions=0, fy=None, has_help=False, salary_includes_super=False, employee_deductions=0):
     fy=fy or CONFIG["default_fy"]
-    days=float(days or CONFIG["default_days"])
+    days=clamp_billable_days(days)
     base=employee_base_salary(salary,salary_includes_super)
     target=payg_total_benefit(calculate("employee",base,days,False,employee_deductions,fy,has_help))
     if target<=0:
@@ -121,7 +125,7 @@ def solve_breakeven_contractor_day_rate(salary, days=None, deductions=0, fy=None
 
 def solve_payg_salary_for_contractor(contractor_amount, days=None, deductions=0, fy=None, has_help=False, gst_inclusive=False, hours_per_day=None, contractor_mode="day", salary_includes_super=False, employee_deductions=0):
     fy=fy or CONFIG["default_fy"]
-    days=float(days or CONFIG["default_days"])
+    days=clamp_billable_days(days)
     day_ex=contractor_day_rate_ex(contractor_amount,contractor_mode,gst_inclusive,hours_per_day)
     target=_contractor_net_after_super(day_ex,days,deductions,fy,has_help)
     if target<=0:
@@ -142,7 +146,7 @@ def solve_payg_salary_for_contractor(contractor_amount, days=None, deductions=0,
 
 def compare_payg_contractor(salary, contractor_amount=None, days=None, deductions=0, fy=None, has_help=False, salary_includes_super=False, gst_inclusive=False, hours_per_day=None, contractor_mode="day", employee_deductions=0, use_breakeven_rate=False):
     fy=fy or CONFIG["default_fy"]
-    days=float(days or CONFIG["default_days"])
+    days=clamp_billable_days(days)
     hours=float(hours_per_day or CONFIG["default_hours_per_day"])
     deductions=max(0.0,float(deductions or 0))
     employee_deductions=max(0.0,float(employee_deductions or 0))
@@ -165,6 +169,10 @@ def compare_payg_contractor(salary, contractor_amount=None, days=None, deduction
         "breakevenDayEx":breakeven_ex,"breakevenDayInc":breakeven_inc,
         "breakevenHourlyEx":breakeven_ex/hours if hours else 0.0,
         "paygBenefit":payg_benefit,"contractorNet":contractor_net,
+        "paygCashAfterSuper":employee["takeHome"],
+        "contractorCashAfterSuper":contractor["takeHomeAfterSuper"],
+        "paygTotalPackage":payg_benefit,
+        "contractorTotalPackage":contractor["takeHome"],
         "netDifference":0.0 if abs(contractor_net-payg_benefit)<0.5 else contractor_net-payg_benefit,
         "paygTakeHomeMonthly":employee["takeHome"]/12.0,"contractorTakeHomeMonthly":contractor["takeHome"]/12.0,
         "paygBenefitMonthly":payg_benefit/12.0,"contractorNetMonthly":contractor_net/12.0,

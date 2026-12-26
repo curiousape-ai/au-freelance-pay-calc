@@ -67,6 +67,14 @@ class CompareBreakevenTests(unittest.TestCase):
         self.assertAlmostEqual(cmp["contractor"]["takeHome"], T.calculate("day", 800, 220, False, 0, FY)["takeHome"])
         self.assertAlmostEqual(cmp["paygBenefit"], cmp["employee"]["takeHome"] + cmp["employee"]["employerSuper"])
         self.assertAlmostEqual(cmp["contractorNet"], cmp["contractor"]["takeHomeAfterSuper"])
+        self.assertAlmostEqual(cmp["paygCashAfterSuper"], cmp["employee"]["takeHome"])
+        self.assertAlmostEqual(cmp["contractorCashAfterSuper"], cmp["contractor"]["takeHomeAfterSuper"])
+        self.assertAlmostEqual(cmp["paygTotalPackage"], cmp["paygBenefit"])
+        self.assertAlmostEqual(cmp["contractorTotalPackage"], cmp["contractor"]["takeHome"])
+        self.assertAlmostEqual(
+            cmp["contractorTotalPackage"],
+            cmp["contractorCashAfterSuper"] + cmp["contractor"]["superSetAside"],
+        )
         self.assertAlmostEqual(cmp["netDifference"], cmp["contractorNet"] - cmp["paygBenefit"])
         self.assertAlmostEqual(cmp["paygTakeHomeMonthly"], cmp["employee"]["takeHome"] / 12)
         self.assertAlmostEqual(cmp["contractorTakeHomeWeekly"], cmp["contractor"]["takeHome"] / 52)

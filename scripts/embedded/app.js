@@ -55,7 +55,7 @@
     $('#rate-label').textContent=compareFrom==='hourly'?'Contractor hourly rate (AUD)':'Contractor day rate (AUD)';
     $('#badge-fy').textContent=fy;$$('.current-fy').forEach(el=>el.textContent=fy);
   }
-  function currentDays(){return Number(days.value)||CFG.default_days}
+  function currentDays(){let d=Number(days.value);if(!d)d=CFG.default_days;if(d<1)d=1;if(days.value!==''&&Number(days.value)!==d)days.value=String(d);return d}
   function sync(){
     const state={mode,gst:gstInclusive?'inc':'ex',fy,amount:amount.value,days:days.value,ded:ded.value,hours:hours.value,help:help.checked?'1':'0',salary:salary.value,rate:rate.value,salaryType,compareFrom};
     try{history.replaceState(null,'',location.pathname+'?'+new URLSearchParams(state));if(isHome)localStorage.setItem('aucalc',JSON.stringify(state))}catch(e){}
@@ -109,8 +109,10 @@
       '#cmp-con-month':F.fmtAUD(c.contractorTakeHomeMonthly),
       '#cmp-payg-week':F.fmtAUD(c.paygTakeHomeWeekly),
       '#cmp-con-week':F.fmtAUD(c.contractorTakeHomeWeekly),
-      '#cmp-payg-benefit':F.fmtAUD(c.paygBenefit),
-      '#cmp-con-benefit':F.fmtAUD(c.contractorNet),
+      '#cmp-payg-cash':F.fmtAUD(c.paygCashAfterSuper),
+      '#cmp-con-cash':F.fmtAUD(c.contractorCashAfterSuper),
+      '#cmp-payg-benefit':F.fmtAUD(c.paygTotalPackage),
+      '#cmp-con-benefit':F.fmtAUD(c.contractorTotalPackage),
       '#cmp-diff':F.fmtAUD(c.netDifference)
     };
     Object.entries(pairs).forEach(([s,v])=>{const el=$(s);if(el)el.textContent=v});
@@ -173,8 +175,9 @@
       `Net annual take-home | ${F.fmtAUD(emp.takeHome)} | ${F.fmtAUD(con.takeHome)}`,
       `Net monthly take-home | ${F.fmtAUD(c.paygTakeHomeMonthly)} | ${F.fmtAUD(c.contractorTakeHomeMonthly)}`,
       `Net weekly take-home | ${F.fmtAUD(c.paygTakeHomeWeekly)} | ${F.fmtAUD(c.contractorTakeHomeWeekly)}`,
-      `Take-home + super | ${F.fmtAUD(c.paygBenefit)} | ${F.fmtAUD(c.contractorNet)}`,
-      `Net difference (contractor − PAYG) | ${F.fmtAUD(c.netDifference)}`,
+      `Cash to pocket (after super) | ${F.fmtAUD(c.paygCashAfterSuper)} | ${F.fmtAUD(c.contractorCashAfterSuper)}`,
+      `Total package (cash + super) | ${F.fmtAUD(c.paygTotalPackage)} | ${F.fmtAUD(c.contractorTotalPackage)}`,
+      `Net difference (contractor cash after super − PAYG cash + super) | ${F.fmtAUD(c.netDifference)}`,
       '',
       'Unpaid leave, public holidays and sick/personal leave are represented by billable days (default 220).',
       'MLS, tax offsets, family/SAPTO thresholds and company/PSI structures are excluded.'

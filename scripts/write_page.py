@@ -120,8 +120,10 @@ def compare_placeholders(cmp):
     "__V_CMP_CON_MONTH__":T.fmt_aud(cmp["contractorTakeHomeMonthly"]),
     "__V_CMP_PAYG_WEEK__":T.fmt_aud(cmp["paygTakeHomeWeekly"]),
     "__V_CMP_CON_WEEK__":T.fmt_aud(cmp["contractorTakeHomeWeekly"]),
-    "__V_CMP_PAYG_BENEFIT__":T.fmt_aud(cmp["paygBenefit"]),
-    "__V_CMP_CON_BENEFIT__":T.fmt_aud(cmp["contractorNet"]),
+    "__V_CMP_PAYG_CASH__":T.fmt_aud(cmp["paygCashAfterSuper"]),
+    "__V_CMP_CON_CASH__":T.fmt_aud(cmp["contractorCashAfterSuper"]),
+    "__V_CMP_PAYG_BENEFIT__":T.fmt_aud(cmp["paygTotalPackage"]),
+    "__V_CMP_CON_BENEFIT__":T.fmt_aud(cmp["contractorTotalPackage"]),
     "__V_CMP_DIFF__":T.fmt_aud(cmp["netDifference"]),
     "__COMPARE_SUMMARY__":H.escape(compare_answer(cmp,cmp["fy"])),
   }

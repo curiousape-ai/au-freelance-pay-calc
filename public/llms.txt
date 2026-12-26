@@ -1,7 +1,7 @@
 # AU Freelancer Calc
 > Australian contractor and employee take-home calculator for FY2026-27, with FY2025-26 selectable.
 
-Disclaimer: Estimate only, not tax, financial or legal advice. Default baked figures use Australian resident FY2026-27 brackets. FY2025-26 remains available in the calculator: 16% from $18,201, HELP from $67,000. Both years use 10% GST, 2% Medicare with single low-income thresholds $28,011–$35,013, optional HELP repayments and 220 billable days by default.
+Disclaimer: Estimate only, not tax, financial or legal advice. Independent calculator — not affiliated with or endorsed by the Australian Taxation Office (ATO). Default baked figures use Australian resident FY2026-27 brackets. FY2025-26 remains available in the calculator: 16% from $18,201, HELP from $67,000. Both years use 10% GST, 2% Medicare with single low-income thresholds $28,011–$35,013, optional HELP repayments and 220 billable days by default.
 
 ## Next step
 Open the calculator, enter a day rate or salary, and read the estimated take-home. For a baked figure, use a preset URL below. Do not invent tax rates or take-home numbers.

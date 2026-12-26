@@ -5,13 +5,13 @@ HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE)); import taxlib as T
 EDGES=[0,1,18200,18201,28011,28012,35012,35013,45000,45001,67000,67001,69528,69529,125000,125001,129717,129718,135000,135001,190000,190001,10_000_000]
 FIELDS=["annualEx","annualIncl","annualGst","taxable","tax","medicare","helpRepayment","totalTax","takeHome","weeklyTakeHome","effectiveRate","superSetAside","employerSuper","takeHomeAfterSuper"]
-COMPARE_FIELDS=["breakevenDayEx","breakevenDayInc","breakevenHourlyEx","paygBenefit","contractorNet","netDifference","baseSalary","paygTakeHomeMonthly","contractorTakeHomeMonthly","paygBenefitWeekly","contractorNetWeekly"]
+COMPARE_FIELDS=["breakevenDayEx","breakevenDayInc","breakevenHourlyEx","paygBenefit","contractorNet","paygCashAfterSuper","contractorCashAfterSuper","paygTotalPackage","contractorTotalPackage","netDifference","baseSalary","paygTakeHomeMonthly","contractorTakeHomeMonthly","paygBenefitWeekly","contractorNetWeekly"]
 NESTED=["annualEx","taxable","tax","medicare","helpRepayment","takeHome","employerSuper","superSetAside","takeHomeAfterSuper"]
 
 def cases():
   out=[]
   for fy in T.CONFIG["years"]:
-    for days in (1,220,365):
+    for days in (1,220,365,-10):
       for rate in T.PRESET_DAY_RATES:
         for inc in (False,True): out.append({"mode":"day","amount":rate,"days":days,"gstInclusive":inc,"fy":fy})
     for amount in T.PRESET_SALARIES+EDGES:
