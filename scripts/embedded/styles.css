@@ -116,7 +116,17 @@ ul.sources li { margin-bottom: 4px; }
 .form-msg { min-height: 1.2em; font-size: 13px; margin-top: 8px; }
 .controls-row, .results-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:center; margin-bottom:14px; }
 .mode-seg { flex-wrap:wrap; border-radius:14px; }
-.fy-seg { margin-bottom:12px; }
+.fy-seg, .compare-from-seg, .salary-type-seg { margin-bottom:12px; }
+.compare-from-seg, .salary-type-seg { display:flex; flex-wrap:wrap; border-radius:14px; }
+#compare-fields .grid { margin-top: 12px; }
+table.compare-table td, table.compare-table th { text-align: right; }
+table.compare-table td:first-child, table.compare-table th:first-child, table.compare-table th[scope="row"] { text-align: left; }
+table.compare-table td[colspan] { text-align: right; font-weight: 700; }
+#breakeven-card { margin-bottom: 14px; }
+.table-scroll-hint { display: none; }
+@media (max-width: 719px) {
+  .table-scroll-hint { display: block; margin: 8px 0 0; }
+}
 .gst-hint { margin:-6px 0 12px; }
 .fields-row { margin-top:12px; }
 .check { display:flex; gap:8px; align-items:center; margin-top:14px; color:var(--text); }
@@ -178,15 +188,20 @@ table.neighbours tr.current td { background: rgba(61,214,198,.08); font-weight: 
 
 .print-only { display: none; }
 @media print {
-  :root { --text: #111; --muted: #444; --border: #bbb; }
+  :root { --text: #111; --muted: #444; --border: #bbb; --accent: #111; --accent2: #111; }
   body { background: #fff; color: #111; }
+  .wrap { max-width: none; padding: 0; }
   .card { background: #fff; border: 1px solid #ccc; box-shadow: none; break-inside: avoid; }
-  .stat { border-color: #ccc; }
-  .no-print, .card:has(form), .presets, header.hero .ghost, footer, .seg { display: none !important; }
-  .print-only { display: block; }
+  .stat { border-color: #ccc; background: #fff; }
+  .no-print, .card:has(form), .presets, header.hero .ghost, header.hero .primary, footer, .seg, .skip-link, #lead-form, .next-step { display: none !important; }
+  .print-only { display: block; margin: 0 0 12px; }
   a { color: #111; }
-  #out-takehome { color: #111 !important; }
+  #out-takehome, #out-breakeven-ex, .accent, .accent2 { color: #111 !important; }
   input[type=number], input[type=email], input[type=text] { background: #fff; color: #111; border-color: #bbb; }
+  table.baked, table.compare-table { break-inside: avoid; }
+  table.baked th, table.baked td, table.compare-table th, table.compare-table td { border-bottom: 1px solid #ccc; color: #111; }
+  .disclaimer { border-left-color: #999; background: #fff; color: #111; }
+  details, .table-scroll-hint { display: none; }
 }
 .faq-list { margin: 0; padding: 0; list-style: none; }
 .faq-list li { margin-bottom: 14px; }
