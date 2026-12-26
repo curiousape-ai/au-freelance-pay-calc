@@ -177,7 +177,7 @@
       `Net weekly take-home | ${F.fmtAUD(c.paygTakeHomeWeekly)} | ${F.fmtAUD(c.contractorTakeHomeWeekly)}`,
       `Cash to pocket (after super) | ${F.fmtAUD(c.paygCashAfterSuper)} | ${F.fmtAUD(c.contractorCashAfterSuper)}`,
       `Total package (cash + super) | ${F.fmtAUD(c.paygTotalPackage)} | ${F.fmtAUD(c.contractorTotalPackage)}`,
-      `Net difference (contractor cash after super − PAYG cash + super) | ${F.fmtAUD(c.netDifference)}`,
+      `Net difference (contractor cash after super − PAYG total package) | ${F.fmtAUD(c.netDifference)}`,
       '',
       'Unpaid leave, public holidays and sick/personal leave are represented by billable days (default 220).',
       'MLS, tax offsets, family/SAPTO thresholds and company/PSI structures are excluded.'

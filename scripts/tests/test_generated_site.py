@@ -88,6 +88,8 @@ class GeneratedSiteTests(unittest.TestCase):
         self.assertIn("Contractor vs PAYG", salary_html)
         self.assertIn("Cash to pocket (after super)", salary_html)
         self.assertIn("Total package (cash + super)", salary_html)
+        self.assertIn("Net difference (contractor cash after super − PAYG total package)", salary_html)
+        self.assertNotIn("PAYG cash + super", salary_html)
         self.assertNotIn("Take-home + super", salary_html)
         self.assertIn("not affiliated with or endorsed by the Australian Taxation Office (ATO)", salary_html)
         home = (PUBLIC / "index.html").read_text(encoding="utf-8")
